@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central da Reforma Tributária · Ventura Advogados</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="assets/favicon-ventura.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#242442; --navy2:#1a1a33; --red:#e3232e; --red2:#c81f2b;
+  --bg:#f5f5f8; --card:#fff; --ink:#1c1c2e; --muted:#62627a; --line:#e2e2ea;
+  --ok:#1f9e74; --gold:#d99a1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15.5px}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.2;margin:0}
+a{color:var(--red2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--red)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+header.top img{height:30px;display:block}
+header.top .sep{width:1px;height:26px;background:rgba(255,255,255,.25)}
+header.top .nome{font-family:"Space Grotesk";font-weight:600;font-size:15px;letter-spacing:.2px;white-space:nowrap}
+header.top nav{margin-left:auto;display:flex;gap:4px}
+header.top nav a{color:#d8d8ea;text-decoration:none;font-size:14px;padding:7px 12px;border-radius:8px;font-weight:500}
+header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* abertura */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:38px 0 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(227,35,46,.10)}
+.hero .kicker{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:#ff8a91;font-weight:600}
+.hero h1{font-size:34px;margin:8px 0 6px}
+.hero p.sub{color:#c9c9de;margin:0;max-width:720px}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:#c9c9de;background:rgba(255,255,255,.07);padding:6px 12px;border-radius:999px}
+.upd b{color:#fff;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+
+/* seções */
+section{padding:46px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:26px}
+.sec-head p{margin:4px 0 0;color:var(--muted);max-width:680px}
+.eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+/* ===== CRONOGRAMA ===== */
+.proximo{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px 24px;margin-bottom:22px;border-left:5px solid var(--red)}
+.proximo .dias{font-family:"Space Grotesk";text-align:center;min-width:110px}
+.proximo .dias b{display:block;font-size:46px;color:var(--red2);line-height:1}
+.proximo .dias span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.proximo h3{font-size:21px;margin:2px 0 6px}
+.proximo .quando{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.proximo p{margin:0;color:#3a3a52}
+
+.fases{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:6px 0 26px;position:relative}
+.fase{padding:16px 14px 14px;border-top:6px solid #cfd0dc;position:relative;background:#fff;border-right:1px solid var(--line)}
+.fase:first-child{border-radius:12px 0 0 12px}.fase:last-child{border-radius:0 12px 12px 0;border-right:0}
+.fase.passada{border-top-color:#9a9ab4;opacity:.82}
+.fase.atual{border-top-color:var(--red);background:#fff6f6}
+.fase .ano{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.fase .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:3px}
+.fase.atual .tag{background:var(--red);color:#fff}
+.fase.passada .tag{background:#e8e8f0;color:#62627a}
+.fase.futura .tag{background:#eef2ff;color:#3d4fb0}
+.fase ul{margin:8px 0 0;padding-left:17px;font-size:13.6px;color:#3a3a52}
+.fase li{margin:3px 0}
+.fase .barra{height:5px;background:#ececf3;border-radius:3px;margin-top:10px;overflow:hidden}
+.fase .barra i{display:block;height:100%;background:var(--red)}
+
+.crono-grid{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.linha{padding:8px 22px 8px}
+.evento{display:grid;grid-template-columns:118px 22px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.evento:last-child{border-bottom:0}
+.evento .dt{font-family:"Space Grotesk";font-weight:600;font-size:14px;color:var(--navy);padding-top:1px}
+.evento .mk{position:relative}
+.evento .mk:before{content:"";position:absolute;left:10px;top:-14px;bottom:-14px;width:2px;background:var(--line)}
+.evento .mk i{position:absolute;left:4px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #b9b9cc}
+.evento.feito .mk i{background:#b9b9cc}
+.evento.hoje .mk i{border-color:var(--red);background:var(--red);box-shadow:0 0 0 4px rgba(227,35,46,.18)}
+.evento.futuro .mk i{border-color:var(--navy)}
+.evento.feito{opacity:.72}
+.evento h4{font-size:15.5px;margin-bottom:2px}
+.evento p{margin:0;font-size:14px;color:#454560}
+.evento .fonte{font-size:12.5px;color:var(--muted);margin-top:4px}
+.evento .fonte b{color:var(--navy);font-weight:600}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.pill.novo{background:var(--red);color:#fff}
+.pill.prox{background:#eef2ff;color:#3d4fb0}
+.hoje-sep{display:flex;align-items:center;gap:10px;color:var(--red2);font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:8px 0}
+.hoje-sep:before,.hoje-sep:after{content:"";flex:1;height:2px;background:var(--red);opacity:.35}
+.filtro-crono{display:flex;gap:6px}
+.btn-chip{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:999px;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.btn-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.alertas{padding:18px 20px;border-top:4px solid var(--gold)}
+.alertas h3{font-size:16px;margin-bottom:10px}
+.alertas ul{margin:0;padding-left:18px;font-size:14px;color:#3a3a52}
+.alertas li{margin-bottom:9px}
+
+/* ===== MAPA MENTAL ===== */
+#mapa{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mm{position:relative;display:grid;grid-template-columns:1fr 230px 1fr;gap:36px;align-items:center;padding:10px 0}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm .col{display:flex;flex-direction:column;gap:16px;position:relative;z-index:1}
+.mm .centro{position:relative;z-index:1;background:var(--navy);color:#fff;border-radius:18px;padding:26px 18px;text-align:center;font-family:"Space Grotesk";font-weight:700;font-size:20px;box-shadow:0 12px 30px rgba(36,36,66,.25);border-bottom:5px solid var(--red)}
+.mm .centro small{display:block;font:500 12px Inter;color:#c9c9de;margin-top:8px}
+.ramo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-left:5px solid var(--c)}
+.ramo h4{font-size:15px;color:var(--c);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ramo h4:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ramo .folhas{display:flex;flex-wrap:wrap;gap:6px}
+.folha{border:1px solid color-mix(in srgb,var(--c) 35%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink);font:500 13px Inter;padding:5px 10px;border-radius:999px;cursor:pointer}
+.folha:hover,.folha.on{background:var(--c);color:#fff;border-color:var(--c)}
+.detalhe{margin-top:22px;padding:18px 22px;display:none;border-left:5px solid var(--navy)}
+.detalhe.on{display:block}
+.detalhe .r{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.detalhe h3{font-size:20px;margin:4px 0 6px}
+.detalhe p{margin:0 0 8px}
+.detalhe .f{font-size:13.5px;color:var(--muted)}
+.detalhe .f b{color:var(--navy)}
+.mini-ask{margin-top:10px;font:600 13px Inter;background:none;border:1px solid var(--navy);color:var(--navy);border-radius:8px;padding:6px 12px;cursor:pointer}
+.mini-ask:hover{background:var(--navy);color:#fff}
+
+/* ===== LEGISLAÇÃO ===== */
+.leg-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.leg-tools input,.leg-tools select{font:14px Inter;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:200px}
+.leg-tools input{flex:1}
+.leis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lei{padding:16px 18px;display:flex;flex-direction:column}
+.lei .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.lei .tipo{font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.7px}
+.sit{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;padding:2px 7px;border-radius:5px}
+.sit.vigor{background:#e3f6ee;color:#16795a}.sit.tram{background:#fff3dc;color:#9a6a06}.sit.alt{background:#eef2ff;color:#3d4fb0}.sit.rev{background:#f3e3e4;color:#9a1c25}
+.lei h3{font-size:17px;margin-bottom:6px}
+.lei p{margin:0 0 8px;font-size:14px;color:#3a3a52}
+.lei details{font-size:13.5px;margin-top:auto}
+.lei summary{cursor:pointer;color:var(--navy);font-weight:600}
+.lei details ul{margin:6px 0 4px;padding-left:18px;color:#3a3a52}
+.lei .acoes{display:flex;gap:14px;margin-top:10px;font-size:13.5px}
+.lei .acoes a,.lei .acoes button{font:600 13.5px Inter;color:var(--red2);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+
+/* ===== PERGUNTAS ===== */
+#perguntas{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);border-top:1px solid var(--line)}
+.ask{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.ask .box{padding:22px}
+.ask label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+textarea,.ask input{width:100%;font:15px Inter;padding:12px 14px;border:1px solid #d3d3df;border-radius:10px;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus,.ask input:focus,.leg-tools input:focus{outline:2px solid rgba(227,35,46,.35);border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+.btn.prim{background:var(--red);color:#fff}.btn.prim:hover{background:var(--red2)}
+.btn.sec{background:var(--navy);color:#fff}
+.btn.lite{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hint{font-size:13px;color:var(--muted)}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0}
+.passos li{counter-increment:p;position:relative;padding:0 0 14px 40px;font-size:14px;color:#3a3a52}
+.passos li:before{content:counter(p);position:absolute;left:0;top:-2px;width:27px;height:27px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px "Space Grotesk";display:grid;place-items:center}
+.colar{display:none;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.colar.on{display:block}
+.ok-msg{color:var(--ok);font-weight:600;font-size:14px}
+.hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:30px 0 12px;flex-wrap:wrap}
+.hist-head h3{font-size:20px}
+.hist-head input{font:14px Inter;padding:9px 12px;border:1px solid var(--line);border-radius:10px;min-width:260px}
+.qa{padding:16px 20px;margin-bottom:12px}
+.qa .q{font-weight:700;font-family:"Space Grotesk";font-size:16.5px;display:flex;gap:10px}
+.qa .q:before{content:"P";flex:none;width:24px;height:24px;border-radius:6px;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center}
+.qa .a{white-space:pre-wrap;font-size:14.5px;color:#2e2e44;margin:10px 0 0 34px;max-height:180px;overflow:hidden;position:relative}
+.qa .a.aberto{max-height:none}
+.qa .a:not(.aberto):after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,#fff)}
+.qa .fund{margin:10px 0 0 34px;font-size:13.5px;background:#f6f6fa;border-left:3px solid var(--navy);padding:7px 10px;border-radius:0 8px 8px 0}
+.qa .rod{margin:8px 0 0 34px;display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;align-items:center}
+.qa .rod button{font:600 12.5px Inter;background:none;border:0;color:var(--red2);cursor:pointer;padding:0}
+.vazio{color:var(--muted);font-size:14px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:#fff}
+.badge-base{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef2ff;color:#3d4fb0;font-weight:600}
+
+footer{background:var(--navy);color:#c9c9de;padding:26px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:26px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:50;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:980px){
+  .fases{grid-template-columns:1fr 1fr}.fase{border-radius:0!important;border-right:0;border-bottom:1px solid var(--line)}
+  .crono-grid,.ask{grid-template-columns:1fr}
+  .mm{grid-template-columns:1fr;gap:14px}.mm svg{display:none}.mm .centro{order:-1}
+  .leis{grid-template-columns:1fr}
+  header.top nav{display:none}
+}
+@media (max-width:560px){
+  .hero h1{font-size:26px}.fases{grid-template-columns:1fr}
+  .proximo{grid-template-columns:1fr}.evento{grid-template-columns:88px 18px 1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo-ventura.png" alt="Ventura Advogados">
+    <span class="sep"></span>
+    <span class="nome">Central da Reforma Tributária</span>
+    <nav>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#mapa">Mapa mental</a>
+      <a href="#legislacao">Legislação</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Fonte interna · Equipe Tributária</div>
+    <h1>Reforma Tributária do Consumo</h1>
+    <p class="sub">Cronograma, mapa mental, legislação publicada e perguntas respondidas com indicação da lei e do artigo: tudo em um lugar.</p>
+    <div class="upd"><span class="dot"></span>Base atualizada em <b id="upd-data"></b> · <span id="upd-qtd"></span></div>
+  </div>
+</div>
+
+<!-- ================= CRONOGRAMA ================= -->
+<section id="cronograma">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Foco principal</div>
+        <h2>Cronograma da Reforma</h2>
+        <p>Marcos legais e datas de transição. O que já passou, o que é hoje e o que vem pela frente.</p>
+      </div>
+    </div>
+
+    <div class="card proximo" id="proximo"></div>
+    <div class="fases card" id="fases"></div>
+
+    <div class="crono-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:10px">
+          <h3 style="font-size:18px">Linha do tempo completa</h3>
+          <div class="filtro-crono">
+            <button class="btn-chip on" data-f="todos">Tudo</button>
+            <button class="btn-chip" data-f="futuro">Próximos</button>
+            <button class="btn-chip" data-f="feito">Já ocorridos</button>
+          </div>
+        </div>
+        <div class="card linha" id="linha"></div>
+      </div>
+      <aside class="card alertas">
+        <h3>⚠ Pontos de atenção</h3>
+        <ul id="alertas"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAPA MENTAL ================= -->
+<section id="mapa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Visão geral</div>
+        <h2>Mapa mental</h2>
+        <p>Clique em qualquer tópico para ver a explicação e o fundamento legal.</p>
+      </div>
+    </div>
+    <div class="mm" id="mm">
+      <svg id="mm-svg"></svg>
+      <div class="col" id="mm-esq"></div>
+      <div class="centro" id="mm-centro"></div>
+      <div class="col" id="mm-dir"></div>
+    </div>
+    <div class="card detalhe" id="mm-det"></div>
+  </div>
+</section>
+
+<!-- ================= LEGISLAÇÃO ================= -->
+<section id="legislacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Sempre atualizada</div>
+        <h2>Legislação da Reforma</h2>
+        <p>Normas publicadas e projetos em andamento, da mais recente para a mais antiga.</p>
+      </div>
+    </div>
+    <div class="leg-tools">
+      <input id="leg-busca" type="search" placeholder="Buscar por número, tema ou palavra (ex.: split payment, 214, cooperativas)">
+      <select id="leg-tipo"><option value="">Todos os tipos</option></select>
+      <select id="leg-sit"><option value="">Todas as situações</option></select>
+    </div>
+    <div class="leis" id="leis"></div>
+  </div>
+</section>
+
+<!-- ================= PERGUNTAS ================= -->
+<section id="perguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Pergunte</div>
+        <h2>Perguntas sobre a Reforma</h2>
+        <p>Escreva a dúvida. O site abre o ChatGPT já logado no seu Chrome com a pergunta e as instruções para responder citando a lei e o artigo.</p>
+      </div>
+    </div>
+
+    <div class="ask">
+      <div class="card box">
+        <label for="pergunta">Sua pergunta</label>
+        <textarea id="pergunta" rows="5" placeholder="Ex.: Escritório de advocacia no Lucro Presumido tem redução de alíquota na CBS? A partir de quando?"></textarea>
+        <div class="row">
+          <button class="btn prim" id="btn-perguntar">Perguntar ao ChatGPT ↗</button>
+          <button class="btn lite" id="btn-copiar">Só copiar a pergunta</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">A pergunta também vai para a área de transferência: se o ChatGPT abrir vazio, é só colar (Ctrl+V) e enviar.</p>
+
+        <div class="colar" id="colar">
+          <label for="resposta">Cole aqui a resposta do ChatGPT</label>
+          <textarea id="resposta" rows="8" placeholder="Cole a resposta inteira (Ctrl+V)"></textarea>
+          <label for="fundamento" style="margin-top:12px">Fundamento legal (lei e artigo)</label>
+          <input id="fundamento" placeholder="Preenchido sozinho a partir da resposta; confira">
+          <label for="autor" style="margin-top:12px">Seu nome</label>
+          <input id="autor" placeholder="Ex.: Beatriz">
+          <div class="row">
+            <button class="btn sec" id="btn-salvar">Salvar no site</button>
+            <span class="ok-msg" id="ok-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card box">
+        <h3 style="font-size:17px;margin-bottom:14px">Como funciona</h3>
+        <ol class="passos">
+          <li>Escreva a pergunta e clique em <b>Perguntar ao ChatGPT</b>.</li>
+          <li>Abre uma aba do ChatGPT (na conta logada no Chrome) com a pergunta e as instruções: responder só com base na legislação da Reforma e citar <b>lei, artigo, parágrafo e inciso</b>.</li>
+          <li>Copie a resposta, volte aqui e cole no campo que aparece. O fundamento legal é extraído sozinho.</li>
+          <li>Clique em <b>Salvar no site</b>: a resposta fica no histórico abaixo, para consulta da equipe.</li>
+        </ol>
+        <p class="hint" style="margin:4px 0 0">Respostas do ChatGPT podem errar: confira sempre o artigo indicado no texto da lei (botão “Ver norma” em Legislação) antes de usar em parecer ou peça.</p>
+      </div>
+    </div>
+
+    <div class="hist-head">
+      <h3>Perguntas já respondidas <span class="badge-base" id="hist-modo"></span></h3>
+      <input id="hist-busca" type="search" placeholder="Buscar nas respostas">
+    </div>
+    <div id="historico"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-ventura.png" alt="Ventura Advogados">
+    <span>Uso interno · Conteúdo informativo, não substitui a leitura da legislação · <a href="https://venturalaw.com.br" style="color:#fff">venturalaw.com.br</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script src="dados.js"></script>
+<script>
+/* ===== Configuração =====
+   SCRIPT_URL: endereço do Google Apps Script que guarda as perguntas
+   respondidas numa planilha (ver apps-script-perguntas.gs). Vazio = o
+   histórico fica só neste navegador. */
+const SCRIPT_URL = "";
+
+const D = window.DADOS;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const parse = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d); };
+const fmt = s => { const d = parse(s); return `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`; };
+const fmtLongo = s => { const d = parse(s); return `${d.getDate()} de ${["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][d.getMonth()]} de ${d.getFullYear()}`; };
+const HOJE = new Date(); HOJE.setHours(0,0,0,0);
+const dias = s => Math.round((parse(s) - HOJE) / 864e5);
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),3200); }
+
+/* ---------- topo ---------- */
+$("#upd-data").textContent = fmt(D.atualizadoEm);
+$("#upd-qtd").textContent = `${D.legislacao.length} normas e projetos`;
+
+/* ---------- CRONOGRAMA ---------- */
+(function cronograma(){
+  const ev = [...D.cronograma].sort((a,b)=>a.data.localeCompare(b.data));
+  const prox = ev.find(e => dias(e.data) >= 0);
+  if (prox){
+    const n = dias(prox.data);
+    $("#proximo").innerHTML = `
+      <div class="dias"><b>${n===0?"Hoje":n}</b><span>${n===0?"":n===1?"dia":"dias"}</span></div>
+      <div><div class="quando">Próximo marco · ${fmtLongo(prox.data)}</div>
+      <h3>${esc(prox.titulo)}</h3><p>${esc(prox.texto)}</p>
+      <div class="hint" style="margin-top:6px">Fundamento: <b>${esc(prox.fonte)}</b></div></div>`;
+  } else $("#proximo").style.display="none";
+
+  /* fases (calculadas pelo ano corrente) */
+  const ano = HOJE.getFullYear();
+  const fases = [
+    {ini:2023,fim:2025,rot:"2023–2025",itens:["EC 132/2023","LC 214/2025","Preparação e regulamentação"]},
+    {ini:2026,fim:2026,rot:"2026",itens:["Ano-teste: CBS 0,9% e IBS 0,1%","Destaque em nota fiscal","Recolhimento dispensado"]},
+    {ini:2027,fim:2028,rot:"2027–2028",itens:["CBS plena (ref. 10,5% em 2027)","Fim de PIS/Cofins; IPI zerado","IS a partir de 2/2/2027","IBS a 0,1%"]},
+    {ini:2029,fim:2032,rot:"2029–2032",itens:["ICMS/ISS: −10%, −20%, −30%, −40%","IBS sobe na mesma medida"]},
+    {ini:2033,fim:2033,rot:"2033",itens:["ICMS e ISS extintos","IBS e CBS plenos"]}
+  ];
+  $("#fases").innerHTML = fases.map(f=>{
+    const st = ano>f.fim?"passada":ano<f.ini?"futura":"atual";
+    const lbl = st==="passada"?"concluída":st==="atual"?"agora":"a seguir";
+    let pct = 0;
+    if (st==="passada") pct=100;
+    else if (st==="atual"){ const i=new Date(f.ini,0,1), e=new Date(f.fim+1,0,1); pct=Math.round((HOJE-i)/(e-i)*100); }
+    return `<div class="fase ${st}"><div class="ano">${f.rot}<span class="tag">${lbl}</span></div>
+      <ul>${f.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+      <div class="barra"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+
+  let filtro="todos";
+  function linha(){
+    let html="", pos=false;
+    ev.forEach(e=>{
+      const n=dias(e.data), cls=n<0?"feito":n===0?"hoje":"futuro";
+      if(filtro!=="todos" && filtro!==(n<0?"feito":"futuro")) return;
+      if(!pos && n>=0 && filtro==="todos"){ html+=`<div class="hoje-sep">Hoje · ${fmt(HOJE.toISOString().slice(0,10))}</div>`; pos=true; }
+      const novo = n<0 && n>=-30 ? `<span class="pill novo">novo</span>` : "";
+      const pr = n>=0 && n<=60 ? `<span class="pill prox">em ${n} dia${n===1?"":"s"}</span>` : "";
+      html+=`<div class="evento ${cls}"><div class="dt">${fmt(e.data)}</div><div class="mk"><i></i></div>
+        <div><h4>${esc(e.titulo)}${novo}${pr}</h4><p>${esc(e.texto)}</p><div class="fonte">Fundamento: <b>${esc(e.fonte)}</b></div></div></div>`;
+    });
+    $("#linha").innerHTML = html || `<div class="vazio">Nada aqui.</div>`;
+  }
+  document.querySelectorAll(".filtro-crono .btn-chip").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".filtro-crono .btn-chip").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); filtro=b.dataset.f; linha();
+  });
+  linha();
+  $("#alertas").innerHTML = (D.alertas||[]).map(a=>`<li>${esc(a)}</li>`).join("");
+})();
+
+/* ---------- MAPA MENTAL ---------- */
+(function mapa(){
+  const M = D.mapa, meio = Math.ceil(M.ramos.length/2);
+  $("#mm-centro").innerHTML = `${esc(M.centro)}<small>EC 132/2023 · LC 214/2025 · LC 227/2026</small>`;
+  const ramoHTML = (r,i) => `<div class="ramo" data-i="${i}" style="--c:${r.cor}"><h4>${esc(r.nome)}</h4>
+    <div class="folhas">${r.itens.map((it,j)=>`<button class="folha" data-r="${i}" data-j="${j}">${esc(it.t)}</button>`).join("")}</div></div>`;
+  $("#mm-esq").innerHTML = M.ramos.slice(0,meio).map((r,i)=>ramoHTML(r,i)).join("");
+  $("#mm-dir").innerHTML = M.ramos.slice(meio).map((r,i)=>ramoHTML(r,i+meio)).join("");
+
+  function linhas(){
+    const svg=$("#mm-svg"), box=$("#mm").getBoundingClientRect(), c=$("#mm-centro").getBoundingClientRect();
+    if (getComputedStyle(svg).display==="none") return;
+    const cx=c.left+c.width/2-box.left, cy=c.top+c.height/2-box.top;
+    let p="";
+    document.querySelectorAll(".ramo").forEach(el=>{
+      const r=el.getBoundingClientRect(), esq=r.left<c.left;
+      const x=(esq?r.right:r.left)-box.left, y=r.top+r.height/2-box.top;
+      const x0=esq?c.left-box.left:c.right-box.left;
+      const mx=(x0+x)/2, cor=el.style.getPropertyValue("--c");
+      p+=`<path d="M${x0},${cy} C${mx},${cy} ${mx},${y} ${x},${y}" fill="none" stroke="${cor}" stroke-width="2.5" opacity=".55"/>
+          <circle cx="${x}" cy="${y}" r="4" fill="${cor}"/>`;
+    });
+    svg.innerHTML=p;
+  }
+  addEventListener("resize",linhas); addEventListener("load",linhas); setTimeout(linhas,300); linhas();
+
+  document.querySelectorAll(".folha").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".folha").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const r=M.ramos[b.dataset.r], it=r.itens[b.dataset.j], det=$("#mm-det");
+    det.style.borderLeftColor=r.cor;
+    det.innerHTML=`<div class="r" style="color:${r.cor}">${esc(r.nome)}</div><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p>
+      <div class="f">Fundamento: <b>${esc(it.f)}</b></div>
+      <button class="mini-ask">Perguntar mais sobre “${esc(it.t)}”</button>`;
+    det.classList.add("on");
+    det.querySelector(".mini-ask").onclick=()=>{ $("#pergunta").value=`Explique em detalhes: ${it.t} na Reforma Tributária (${it.f}). Quais as regras, exceções e prazos?`; location.hash="#perguntas"; $("#pergunta").focus(); };
+    det.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+})();
+
+/* ---------- LEGISLAÇÃO ---------- */
+(function legislacao(){
+  const L=[...D.legislacao].sort((a,b)=>b.data.localeCompare(a.data));
+  const uniq=k=>[...new Set(L.map(x=>x[k]))];
+  uniq("tipo").forEach(t=>$("#leg-tipo").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+  uniq("situacao").forEach(t=>$("#leg-sit").insertAdjacentHTML("beforeend",`<option>${esc(t)}</option>`));
+  const sitCls={"Em vigor":"vigor","Em tramitação":"tram","Alterada":"alt","Revogada":"rev"};
+  const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  function render(){
+    const q=norm($("#leg-busca").value.trim()), t=$("#leg-tipo").value, s=$("#leg-sit").value;
+    const f=L.filter(x=>(!t||x.tipo===t)&&(!s||x.situacao===s)&&(!q||norm([x.nome,x.tipo,x.ementa,...x.dispositivos].join(" ")).includes(q)));
+    $("#leis").innerHTML = f.map(x=>{
+      const novo = dias(x.data)>=-30 ? `<span class="pill novo">novo</span>` : "";
+      return `<article class="card lei"><div class="meta"><span class="tipo">${esc(x.tipo)}</span>·<span>${fmt(x.data)}</span>
+        <span class="sit ${sitCls[x.situacao]||"alt"}">${esc(x.situacao)}</span>${novo}</div>
+        <h3>${esc(x.nome)}</h3><p>${esc(x.ementa)}</p>
+        ${x.dispositivos.length?`<details><summary>Principais dispositivos (${x.dispositivos.length})</summary><ul>${x.dispositivos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></details>`:""}
+        <div class="acoes"><a href="${esc(x.link)}" target="_blank" rel="noopener">Ver norma ↗</a>
+        <button data-perg="${esc(x.nome)}">Perguntar sobre esta norma</button></div></article>`;
+    }).join("") || `<div class="vazio" style="grid-column:1/-1">Nenhuma norma encontrada.</div>`;
+    document.querySelectorAll("[data-perg]").forEach(b=>b.onclick=()=>{ $("#pergunta").value=`Quais são as principais mudanças trazidas pela ${b.dataset.perg}? Indique os artigos.`; location.hash="#perguntas"; $("#pergunta").focus(); });
+  }
+  ["#leg-busca","#leg-tipo","#leg-sit"].forEach(s=>$(s).addEventListener("input",render));
+  render();
+})();
+
+/* ---------- PERGUNTAS ---------- */
+function montarPrompt(pergunta){
+  const normas = [...D.legislacao].filter(x=>x.situacao!=="Revogada").sort((a,b)=>a.data.localeCompare(b.data))
+    .map(x=>`- ${x.nome} (${fmt(x.data)})${x.situacao==="Em tramitação"?" – em tramitação":""}`).join("\n");
+  return `Você é um especialista em Direito Tributário brasileiro e na Reforma Tributária do consumo (IBS, CBS e Imposto Seletivo). Responda à pergunta abaixo, considerando a legislação vigente em ${fmt(HOJE.toISOString().slice(0,10))}.
+
+PERGUNTA:
+${pergunta}
+
+REGRAS DA RESPOSTA:
+1. Responda com base na legislação: EC 132/2023 (CF e ADCT), LC 214/2025 (com as alterações da LC 227/2026), LC 227/2026, regulamentos da CBS e do IBS e demais atos da lista abaixo. Se precisar, pesquise na web as versões atualizadas.
+2. Para cada afirmação, cite a norma e o dispositivo exato (artigo, parágrafo, inciso, alínea). Ex.: "LC 214/2025, art. 127, § 1º".
+3. Diga se a regra já está em vigor ou a partir de quando vale.
+4. Se houver divergência, lacuna ou dependência de regulamentação, diga claramente. Não invente artigos: se não tiver certeza do número, avise.
+5. Formato: (a) resposta direta em 2 a 4 linhas; (b) explicação; (c) ao final, uma linha começando com "FUNDAMENTO:" listando todas as normas e artigos usados.
+
+Base de normas acompanhada pela equipe:
+${normas}`;
+}
+async function copiar(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; } }
+let perguntaAtual="";
+$("#btn-perguntar").onclick=async()=>{
+  const p=$("#pergunta").value.trim(); if(!p){ toast("Escreva a pergunta primeiro."); $("#pergunta").focus(); return; }
+  perguntaAtual=p; const prompt=montarPrompt(p);
+  await copiar(prompt);
+  window.open("https://chatgpt.com/?q="+encodeURIComponent(prompt),"_blank","noopener");
+  $("#colar").classList.add("on"); $("#ok-msg").textContent="";
+  toast("ChatGPT aberto em outra aba. Depois cole a resposta aqui.");
+};
+$("#btn-copiar").onclick=async()=>{
+  const p=$("#pergunta").value.trim(); if(!p){ toast("Escreva a pergunta primeiro."); return; }
+  perguntaAtual=p; await copiar(montarPrompt(p)); $("#colar").classList.add("on");
+  toast("Pergunta copiada. Cole no ChatGPT (Ctrl+V).");
+};
+$("#resposta").addEventListener("input",()=>{
+  const r=$("#resposta").value, m=r.match(/FUNDAMENTO\s*[:：]\s*([^\n]+(?:\n(?!\n)[^\n]+)*)/i);
+  if(m && !$("#fundamento").dataset.manual) $("#fundamento").value=m[1].replace(/\*+/g,"").replace(/\s+/g," ").trim();
+});
+$("#fundamento").addEventListener("input",()=>$("#fundamento").dataset.manual="1");
+$("#autor").value=localStorage.getItem("crt-autor")||"";
+
+const LS="crt-perguntas";
+const local=()=>JSON.parse(localStorage.getItem(LS)||"[]");
+let HIST=[];
+async function carregar(){
+  if(SCRIPT_URL){
+    try{ const r=await fetch(SCRIPT_URL+"?acao=listar"); const j=await r.json(); HIST=j.itens||[]; $("#hist-modo").textContent="compartilhado com a equipe"; }
+    catch(e){ HIST=local(); $("#hist-modo").textContent="offline: só neste navegador"; }
+  } else { HIST=local(); $("#hist-modo").textContent="salvo neste navegador"; }
+  renderHist();
+}
+$("#btn-salvar").onclick=async()=>{
+  const resposta=$("#resposta").value.trim(), pergunta=perguntaAtual||$("#pergunta").value.trim();
+  if(!pergunta||!resposta){ toast("Faltou a pergunta ou a resposta."); return; }
+  const item={ id:Date.now().toString(36), data:new Date().toISOString(), pergunta, resposta,
+    fundamento:$("#fundamento").value.trim(), autor:$("#autor").value.trim() };
+  localStorage.setItem("crt-autor",item.autor);
+  $("#btn-salvar").disabled=true;
+  try{
+    if(SCRIPT_URL){
+      await fetch(SCRIPT_URL,{method:"POST",body:new URLSearchParams({acao:"salvar",item:JSON.stringify(item)})});
+    }
+    const l=local(); l.unshift(item); localStorage.setItem(LS,JSON.stringify(l));
+    $("#ok-msg").textContent="✓ Salvo no histórico";
+    $("#resposta").value=""; $("#fundamento").value=""; delete $("#fundamento").dataset.manual; $("#pergunta").value=""; perguntaAtual="";
+    await carregar();
+  }catch(e){ toast("Não consegui salvar: "+e.message); }
+  $("#btn-salvar").disabled=false;
+};
+function renderHist(){
+  const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const q=norm($("#hist-busca").value.trim());
+  const f=HIST.filter(x=>!q||norm(x.pergunta+" "+x.resposta+" "+x.fundamento).includes(q));
+  $("#historico").innerHTML = f.length ? f.map(x=>`<div class="card qa">
+    <div class="q">${esc(x.pergunta)}</div>
+    <div class="a">${esc(x.resposta)}</div>
+    ${x.fundamento?`<div class="fund"><b>Fundamento:</b> ${esc(x.fundamento)}</div>`:""}
+    <div class="rod"><span>${new Date(x.data).toLocaleDateString("pt-BR")}${x.autor?" · "+esc(x.autor):""}</span>
+    <button class="ver">Ver resposta completa</button><button class="copy">Copiar</button></div></div>`).join("")
+    : `<div class="vazio">${HIST.length?"Nada encontrado.":"Nenhuma pergunta salva ainda. A primeira resposta que você salvar aparece aqui."}</div>`;
+  document.querySelectorAll(".qa").forEach((el,i)=>{
+    el.querySelector(".ver").onclick=e=>{ const a=el.querySelector(".a"); a.classList.toggle("aberto"); e.target.textContent=a.classList.contains("aberto")?"Recolher":"Ver resposta completa"; };
+    el.querySelector(".copy").onclick=async()=>{ const x=f[i]; await copiar(`${x.pergunta}\n\n${x.resposta}${x.fundamento?"\n\nFundamento: "+x.fundamento:""}`); toast("Copiado."); };
+  });
+}
+$("#hist-busca").addEventListener("input",renderHist);
+carregar();
+</script>
+</body>
+</html>
