@@ -317,7 +317,7 @@ footer img{height:26px}
           <button class="btn prim" id="btn-perguntar">Perguntar ao ChatGPT ↗</button>
           <button class="btn lite" id="btn-copiar">Só copiar a pergunta</button>
         </div>
-        <p class="hint" style="margin:10px 0 0">A pergunta também vai para a área de transferência: se o ChatGPT abrir vazio, é só colar (Ctrl+V) e enviar.</p>
+        <p class="hint" style="margin:10px 0 0">No ChatGPT, a pergunta já aparece escrita: é só apertar Enter. Ela também fica copiada: se o campo abrir vazio, cole (Ctrl+V).</p>
 
         <div class="colar" id="colar">
           <label for="resposta">Cole aqui a resposta do ChatGPT</label>
@@ -337,7 +337,7 @@ footer img{height:26px}
         <h3 style="font-size:17px;margin-bottom:14px">Como funciona</h3>
         <ol class="passos">
           <li>Escreva a pergunta e clique em <b>Perguntar ao ChatGPT</b>.</li>
-          <li>Abre uma aba do ChatGPT (na conta logada no Chrome) com a pergunta e as instruções: responder só com base na legislação da Reforma e citar <b>lei, artigo, parágrafo e inciso</b>.</li>
+          <li>Abre uma aba do ChatGPT (na conta logada no Chrome) com a pergunta <b>já escrita</b>, junto com as instruções para responder com base na legislação da Reforma e citar <b>lei, artigo, parágrafo e inciso</b>. Lá, é só apertar <b>Enter</b>.</li>
           <li>Copie a resposta, volte aqui e cole no campo que aparece. O fundamento legal é extraído sozinho.</li>
           <li>Clique em <b>Salvar no site</b>: a resposta fica no histórico abaixo, para consulta da equipe.</li>
         </ol>
@@ -531,7 +531,7 @@ $("#btn-perguntar").onclick=async()=>{
   await copiar(prompt);
   window.open("https://chatgpt.com/?q="+encodeURIComponent(prompt),"_blank","noopener");
   $("#colar").classList.add("on"); $("#ok-msg").textContent="";
-  toast("ChatGPT aberto em outra aba. Depois cole a resposta aqui.");
+  toast("ChatGPT aberto em outra aba: aperte Enter lá e depois cole a resposta aqui.");
 };
 $("#btn-copiar").onclick=async()=>{
   const p=$("#pergunta").value.trim(); if(!p){ toast("Escreva a pergunta primeiro."); return; }
