@@ -181,6 +181,22 @@ textarea:focus,.ask input:focus,.leg-tools input:focus{outline:2px solid rgba(22
 .vazio{color:var(--muted);font-size:14px;padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:#fff}
 .badge-base{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef2ff;color:#3d4fb0;font-weight:600}
 
+.qa .a{white-space:normal}
+.resp{padding:20px 24px;border-left:5px solid var(--red)}
+.resp-q{font-family:"Space Grotesk";font-weight:700;font-size:18px}
+.resp-a{margin-top:12px;font-size:15px;color:#24243a}
+.resp-a ul,.qa .a ul{margin:6px 0;padding-left:20px}.resp-a li{margin:4px 0}
+.resp .fund{margin:14px 0 0;font-size:14px;background:#f6f6fa;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+.resp .rod{margin-top:10px;display:flex;gap:14px;font-size:12.5px;color:var(--muted);align-items:center}
+.resp .rod button{font:600 13px Inter;background:none;border:0;color:var(--red2);cursor:pointer;padding:0}
+.arts{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.arts h4{font-size:14px;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}
+.art{border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fbfbfd}
+.art summary{cursor:pointer;padding:9px 12px;font-size:14px}.art summary span{color:var(--muted);font-size:12.5px}
+.art-txt{padding:4px 14px 12px;font-size:13.5px;color:#33334a;max-height:340px;overflow:auto;white-space:pre-wrap}
+.carregando{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500}
+.spin{width:18px;height:18px;border:3px solid #e4e4ee;border-top-color:var(--red);border-radius:50%;animation:g .8s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
 footer{background:var(--navy);color:#c9c9de;padding:26px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:26px}
@@ -305,45 +321,32 @@ footer img{height:26px}
       <div>
         <div class="eyebrow">Pergunte</div>
         <h2>Perguntas sobre a Reforma</h2>
-        <p>Escreva a dúvida. O site abre o ChatGPT já logado no seu Chrome com a pergunta e as instruções para responder citando a lei e o artigo.</p>
+        <p>Escreva a dúvida. O site procura a resposta no texto oficial da legislação e mostra a resposta com a lei e o artigo, sem sair daqui.</p>
       </div>
     </div>
 
     <div class="ask">
       <div class="card box">
         <label for="pergunta">Sua pergunta</label>
-        <textarea id="pergunta" rows="5" placeholder="Ex.: Escritório de advocacia no Lucro Presumido tem redução de alíquota na CBS? A partir de quando?"></textarea>
+        <textarea id="pergunta" rows="4" placeholder="Ex.: Escritório de advocacia tem redução de alíquota na CBS e no IBS? De quanto?"></textarea>
         <div class="row">
-          <button class="btn prim" id="btn-perguntar">Perguntar ao ChatGPT ↗</button>
-          <button class="btn lite" id="btn-copiar">Só copiar a pergunta</button>
+          <button class="btn prim" id="btn-perguntar">Responder</button>
+          <input id="autor" placeholder="Seu nome (opcional)" style="max-width:220px;padding:10px 12px">
         </div>
-        <p class="hint" style="margin:10px 0 0">No ChatGPT, a pergunta já aparece escrita: é só apertar Enter. Ela também fica copiada: se o campo abrir vazio, cole (Ctrl+V).</p>
-
-        <div class="colar" id="colar">
-          <label for="resposta">Cole aqui a resposta do ChatGPT</label>
-          <textarea id="resposta" rows="8" placeholder="Cole a resposta inteira (Ctrl+V)"></textarea>
-          <label for="fundamento" style="margin-top:12px">Fundamento legal (lei e artigo)</label>
-          <input id="fundamento" placeholder="Preenchido sozinho a partir da resposta; confira">
-          <label for="autor" style="margin-top:12px">Seu nome</label>
-          <input id="autor" placeholder="Ex.: Beatriz">
-          <div class="row">
-            <button class="btn sec" id="btn-salvar">Salvar no site</button>
-            <span class="ok-msg" id="ok-msg"></span>
-          </div>
-        </div>
+        <p class="hint" style="margin:10px 0 0">Não coloque nome de cliente nem dado sigiloso na pergunta.</p>
       </div>
-
       <div class="card box">
-        <h3 style="font-size:17px;margin-bottom:14px">Como funciona</h3>
+        <h3 style="font-size:17px;margin-bottom:14px">Como a resposta é feita</h3>
         <ol class="passos">
-          <li>Escreva a pergunta e clique em <b>Perguntar ao ChatGPT</b>.</li>
-          <li>Abre uma aba do ChatGPT (na conta logada no Chrome) com a pergunta <b>já escrita</b>, junto com as instruções para responder com base na legislação da Reforma e citar <b>lei, artigo, parágrafo e inciso</b>. Lá, é só apertar <b>Enter</b>.</li>
-          <li>Copie a resposta, volte aqui e cole no campo que aparece. O fundamento legal é extraído sozinho.</li>
-          <li>Clique em <b>Salvar no site</b>: a resposta fica no histórico abaixo, para consulta da equipe.</li>
+          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026 e da Constituição/ADCT da Reforma: <span id="base-qtd">836</span> dispositivos.</li>
+          <li>Os artigos encontrados vão para a IA (<b>Gemini, camada gratuita</b>), que redige a resposta citando <b>só esses dispositivos</b>, sem inventar número de artigo.</li>
+          <li>A resposta fica salva no histórico da equipe, com os artigos usados.</li>
         </ol>
-        <p class="hint" style="margin:4px 0 0">Respostas do ChatGPT podem errar: confira sempre o artigo indicado no texto da lei (botão “Ver norma” em Legislação) antes de usar em parecer ou peça.</p>
+        <p class="hint" style="margin:4px 0 0">Confira sempre o dispositivo citado (o texto aparece logo abaixo da resposta) antes de usar em parecer ou peça.</p>
       </div>
     </div>
+
+    <div id="resultado" style="margin-top:22px"></div>
 
     <div class="hist-head">
       <h3>Perguntas já respondidas <span class="badge-base" id="hist-modo"></span></h3>
@@ -364,9 +367,9 @@ footer img{height:26px}
 <script src="dados.js"></script>
 <script>
 /* ===== Configuração =====
-   SCRIPT_URL: endereço do Google Apps Script que guarda as perguntas
-   respondidas numa planilha (ver apps-script-perguntas.gs). Vazio = o
-   histórico fica só neste navegador. */
+   SCRIPT_URL: endereço do Google Apps Script (apps-script-perguntas.gs) que
+   gera as respostas com o Gemini gratuito e guarda o histórico numa planilha.
+   Vazio = o site só mostra os artigos da lei encontrados. */
 const SCRIPT_URL = "";
 
 const D = window.DADOS;
@@ -504,89 +507,145 @@ $("#upd-qtd").textContent = `${D.legislacao.length} normas e projetos`;
   render();
 })();
 
-/* ---------- PERGUNTAS ---------- */
-function montarPrompt(pergunta){
-  const normas = [...D.legislacao].filter(x=>x.situacao!=="Revogada").sort((a,b)=>a.data.localeCompare(b.data))
-    .map(x=>`- ${x.nome} (${fmt(x.data)})${x.situacao==="Em tramitação"?" – em tramitação":""}`).join("\n");
-  return `Você é um especialista em Direito Tributário brasileiro e na Reforma Tributária do consumo (IBS, CBS e Imposto Seletivo). Responda à pergunta abaixo, considerando a legislação vigente em ${fmt(HOJE.toISOString().slice(0,10))}.
-
-PERGUNTA:
-${pergunta}
-
-REGRAS DA RESPOSTA:
-1. Responda com base na legislação: EC 132/2023 (CF e ADCT), LC 214/2025 (com as alterações da LC 227/2026), LC 227/2026, regulamentos da CBS e do IBS e demais atos da lista abaixo. Se precisar, pesquise na web as versões atualizadas.
-2. Para cada afirmação, cite a norma e o dispositivo exato (artigo, parágrafo, inciso, alínea). Ex.: "LC 214/2025, art. 127, § 1º".
-3. Diga se a regra já está em vigor ou a partir de quando vale.
-4. Se houver divergência, lacuna ou dependência de regulamentação, diga claramente. Não invente artigos: se não tiver certeza do número, avise.
-5. Formato: (a) resposta direta em 2 a 4 linhas; (b) explicação; (c) ao final, uma linha começando com "FUNDAMENTO:" listando todas as normas e artigos usados.
-
-Base de normas acompanhada pela equipe:
-${normas}`;
+/* ---------- PERGUNTAS: busca na lei + resposta da IA ---------- */
+const nrm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const STOP = new Set(("a o e de da do das dos em no na nos nas um uma uns umas para pra por pelo pela pelos pelas com sem que se ao aos as os ou "+
+  "qual quais como quando onde ha tem ter sao ser seja sera foi esta este esse essa isso isto mais menos muito sobre entre ate "+
+  "apos sua seu suas seus nao sim pode podem deve devem caso quanto quanta existe vai vao fica ficam lei complementar art artigo").split(" "));
+function stem(w){ for (const s of ["acoes","icoes","coes","cao","oes","mente","idades","idade","ivos","ivas","ivo","iva","ais","eis","res","es","s"]) if (w.length>s.length+3 && w.endsWith(s)) return w.slice(0,-s.length); return w; }
+const toks = t => nrm(t).split(/[^a-z0-9]+/).filter(w=>w.length>1 && !STOP.has(w)).map(stem);
+const SIN = [
+  [/advog|advoca|contad|contabil|engenheir|arquitet|economist|medic|dentist|psicolog|veterinar|profissao|profissional liberal|profissionais liberais/, "profissionais atividades intelectuais fiscalizacao conselho profissional"],
+  [/alug|loca[cç]|imove/, "locacao bens imoveis cessao onerosa"],
+  [/split/, "liquidacao financeira segregar recolher pagamento"],
+  [/cashback|devolu/, "devolucao personalizada"],
+  [/simples|\bmei\b|microempreend/, "simples nacional microempreendedor individual"],
+  [/restaurant|\bbar(es)?\b|lanchonete/, "bares restaurantes"],
+  [/export/, "exportacao exterior"], [/import/, "importacao"],
+  [/credit/, "creditos apropriar nao cumulatividade"],
+  [/cesta/, "cesta basica nacional alimentacao humana reducao zero"],
+  [/seletivo|\bis\b/, "imposto seletivo"],
+  [/manaus|\bzfm\b/, "zona franca manaus"],
+  [/cooperativ/, "cooperativas regime especifico"],
+  [/plano de saude|planos de saude/, "planos assistencia saude"],
+  [/combust/, "combustiveis"], [/banc|financeir/, "servicos financeiros"],
+  [/hotel|turism/, "hotelaria turismo parques"],
+  [/aliquota de referencia/, "aliquota referencia senado federal"],
+  [/2026|ano.teste/, "2026 transicao"], [/2027/, "2027 transicao"], [/2033|icms|\biss\b|extin/, "extintos 2033 155, ii 156, iii transicao"],
+  [/nota fiscal|documento fiscal/, "documento fiscal eletronico emissao"],
+  [/fato gerador|incide|incidencia/, "incidem operacoes onerosas fato gerador"],
+  [/base de calculo/, "base calculo valor operacao"],
+  [/reducao de 60|60%/, "reducao sessenta por cento"], [/reducao de 30|30%/, "reducao trinta por cento"]
+];
+let BASE=null, DF=null, AVG=0;
+async function carregarBase(){
+  if (BASE) return;
+  const r = await fetch("base/legislacao.json"); BASE = await r.json();
+  DF = new Map(); let tot=0;
+  BASE.forEach(d=>{
+    const ts = toks(d.sec+" "+d.sec+" "+d.sec+" "+d.txt.slice(0,8000)); d._n=nrm(d.sec+" "+d.txt).replace(/[^a-z0-9]+/g," "); d._len=ts.length; tot+=ts.length;
+    const tf=new Map(); ts.forEach(t=>tf.set(t,(tf.get(t)||0)+1)); d._tf=tf;
+    tf.forEach((_,t)=>DF.set(t,(DF.get(t)||0)+1));
+  });
+  AVG = tot/BASE.length; $("#base-qtd").textContent = BASE.length;
 }
-async function copiar(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; } }
-let perguntaAtual="";
-$("#btn-perguntar").onclick=async()=>{
+function expandir(q){ const n=nrm(q); let extra=""; SIN.forEach(([re,t])=>{ if(re.test(n)) extra+=" "+t; }); return q+extra; }
+function buscar(q, k=10, artigosSug=[]){
+  const qt=[...new Set(toks(expandir(q)))], N=BASE.length, sc=new Map();
+  const pal=w=>nrm(w).split(/[^a-z0-9]+/).filter(x=>x.length>1&&!STOP.has(x));
+  const frases=new Set(); const ws=pal(q); for(let i=0;i+1<ws.length;i++) frases.add(ws[i]+" "+ws[i+1]);
+  SIN.forEach(([re,t])=>{ if(re.test(nrm(q))) { const w=pal(t); for(let i=0;i+1<w.length;i++) frases.add(w[i]+" "+w[i+1]); } });
+  BASE.forEach((d,i)=>{
+    let s=0;
+    qt.forEach(t=>{ const f=d._tf.get(t); if(!f) return; const idf=Math.log(1+(N-DF.get(t)+.5)/(DF.get(t)+.5)); s+=idf*f*2.2/(f+1.2*(.25+.75*d._len/AVG)); });
+    if (s>0) frases.forEach(f=>{ if(d._n.includes(f)) s+=4; });
+    if (d.lei==="LC 227/2026") s*=.75;           /* texto já compilado na LC 214 */
+    if (/^Revogad/i.test(d.txt.replace(/^Art\.\s?\S+\s?/,""))) s*=.1;
+    if (s>0) sc.set(i,s);
+  });
+  /* menção direta: "art. 127" (da LC 214, salvo se citar outra) */
+  const n=nrm(q); const lei=/227/.test(n)?"LC 227/2026":/adct/.test(n)?"ADCT":/constitui|\bcf\b/.test(n)?"CF/1988":"LC 214/2025";
+  const diretos=[...n.matchAll(/art(?:igo|\.)?\s*(\d+(?:-[a-z])?)/g)].map(m=>m[1].toUpperCase()).concat(artigosSug.map(String));
+  diretos.forEach((a,j)=>{ const i=BASE.findIndex(d=>d.lei===(j<diretos.length-artigosSug.length?lei:"LC 214/2025") && d.art===a); if(i>=0) sc.set(i,(sc.get(i)||0)+ (j<diretos.length-artigosSug.length?100:8)); });
+  return [...sc.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(([i])=>BASE[i]);
+}
+const rotulo = d => `${d.lei}, ${/^Anexo/.test(d.art)?d.art:"art. "+d.art}`;
+function md(t){
+  let h=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#{1,4}\s*(.+)$/gm,"<b>$1</b>");
+  h=h.replace(/^(\s*)[-*•]\s+(.+)$/gm,"$1<li>$2</li>").replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");
+  return h.replace(/<\/li>\s+<li>/g,"</li><li>").replace(/\n{2,}/g,"<br><br>").replace(/\n/g,"<br>").replace(/<br>(<ul>|<\/ul>)/g,"$1").replace(/(<ul>|<\/ul>)<br>/g,"$1");
+}
+function artigosHTML(lista, titulo){
+  return `<div class="arts"><h4>${titulo}</h4>${lista.map((d,i)=>`<details class="art"${i===0?" open":""}><summary><b>${esc(rotulo(d))}</b>${d.sec?` <span>· ${esc(d.sec.slice(0,90))}</span>`:""}</summary>
+    <div class="art-txt">${esc(d.txt)}</div></details>`).join("")}</div>`;
+}
+function recentes(){
+  return D.legislacao.filter(x=>x.data>="2026-01-14").map(x=>`- ${x.nome} (${fmt(x.data)}, ${x.situacao}): ${x.ementa}`).join("\n");
+}
+const SENHA = () => localStorage.getItem("crt-senha")||"";
+async function chamar(dados){
+  const body = new URLSearchParams({...dados, senha:SENHA()});
+  const r = await fetch(SCRIPT_URL,{method:"POST",body}); const j = await r.json();
+  if (j.erro==="senha"){ const s=prompt("Senha da equipe para usar as respostas:"); if(s){ localStorage.setItem("crt-senha",s); return chamar(dados);} }
+  if (!j.ok) throw new Error(j.erro||"falha");
+  return j;
+}
+$("#autor").value = localStorage.getItem("crt-autor")||"";
+$("#btn-perguntar").onclick = async ()=>{
   const p=$("#pergunta").value.trim(); if(!p){ toast("Escreva a pergunta primeiro."); $("#pergunta").focus(); return; }
-  perguntaAtual=p; const prompt=montarPrompt(p);
-  await copiar(prompt);
-  window.open("https://chatgpt.com/?q="+encodeURIComponent(prompt),"_blank","noopener");
-  $("#colar").classList.add("on"); $("#ok-msg").textContent="";
-  toast("ChatGPT aberto em outra aba: aperte Enter lá e depois cole a resposta aqui.");
+  localStorage.setItem("crt-autor",$("#autor").value.trim());
+  const R=$("#resultado"), btn=$("#btn-perguntar"); btn.disabled=true;
+  R.innerHTML=`<div class="card resp"><div class="carregando"><span class="spin"></span>Procurando na legislação…</div></div>`;
+  try{
+    await carregarBase();
+    if (!SCRIPT_URL){
+      const achados=buscar(p,6);
+      R.innerHTML=`<div class="card resp"><div class="resp-q">${esc(p)}</div>
+        <p class="hint" style="margin:6px 0 12px">Resposta redigida pela IA ainda não ativada. Abaixo, os dispositivos da lei que tratam do tema.</p>
+        ${achados.length?artigosHTML(achados,"Dispositivos encontrados"):`<div class="vazio">Nada encontrado. Tente outras palavras.</div>`}</div>`;
+      return;
+    }
+    R.querySelector(".carregando").innerHTML=`<span class="spin"></span>Localizando os artigos aplicáveis…`;
+    let sug={termos:"",artigos:[]}; try{ sug=await chamar({acao:"termos",pergunta:p}); }catch(e){}
+    const achados=buscar(p+" "+(sug.termos||""),12,sug.artigos||[]);
+    R.querySelector(".carregando").innerHTML=`<span class="spin"></span>Analisando ${achados.length} dispositivos e redigindo a resposta…`;
+    const art=achados.map(d=>({lei:d.lei,art:d.art,sec:d.sec,txt:d.txt}));
+    const j=await chamar({acao:"responder",pergunta:p,autor:$("#autor").value.trim(),recentes:recentes(),artigos:JSON.stringify(art)});
+    R.innerHTML=`<div class="card resp"><div class="resp-q">${esc(p)}</div><div class="resp-a">${md(j.resposta.replace(/\n?FUNDAMENTO\s*[:：][\s\S]*$/i,""))}</div>
+      ${j.fundamento?`<div class="fund"><b>Fundamento:</b> ${esc(j.fundamento)}</div>`:""}
+      <div class="rod"><button class="copy">Copiar resposta</button><span>Salva no histórico da equipe</span></div>
+      ${artigosHTML(achados,"Texto dos dispositivos analisados (confira aqui)")}</div>`;
+    R.querySelector(".copy").onclick=async()=>{ await copiar(`${p}\n\n${j.resposta}`); toast("Copiado."); };
+    carregar();
+  }catch(e){
+    R.innerHTML=`<div class="card resp"><div class="vazio">Não consegui responder agora: ${esc(e.message)}</div></div>`;
+  }finally{ btn.disabled=false; }
 };
-$("#btn-copiar").onclick=async()=>{
-  const p=$("#pergunta").value.trim(); if(!p){ toast("Escreva a pergunta primeiro."); return; }
-  perguntaAtual=p; await copiar(montarPrompt(p)); $("#colar").classList.add("on");
-  toast("Pergunta copiada. Cole no ChatGPT (Ctrl+V).");
-};
-$("#resposta").addEventListener("input",()=>{
-  const r=$("#resposta").value, m=r.match(/FUNDAMENTO\s*[:：]\s*([^\n]+(?:\n(?!\n)[^\n]+)*)/i);
-  if(m && !$("#fundamento").dataset.manual) $("#fundamento").value=m[1].replace(/\*+/g,"").replace(/\s+/g," ").trim();
-});
-$("#fundamento").addEventListener("input",()=>$("#fundamento").dataset.manual="1");
-$("#autor").value=localStorage.getItem("crt-autor")||"";
+$("#pergunta").addEventListener("keydown",e=>{ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)) $("#btn-perguntar").click(); });
+async function copiar(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; } }
 
-const LS="crt-perguntas";
-const local=()=>JSON.parse(localStorage.getItem(LS)||"[]");
 let HIST=[];
 async function carregar(){
-  if(SCRIPT_URL){
-    try{ const r=await fetch(SCRIPT_URL+"?acao=listar"); const j=await r.json(); HIST=j.itens||[]; $("#hist-modo").textContent="compartilhado com a equipe"; }
-    catch(e){ HIST=local(); $("#hist-modo").textContent="offline: só neste navegador"; }
-  } else { HIST=local(); $("#hist-modo").textContent="salvo neste navegador"; }
+  if(!SCRIPT_URL){ $("#hist-modo").textContent="ativa junto com as respostas da IA"; HIST=[]; renderHist(); return; }
+  try{ const r=await fetch(SCRIPT_URL+"?acao=listar&senha="+encodeURIComponent(SENHA())); const j=await r.json();
+    if(j.erro==="senha"){ $("#hist-modo").textContent="faça uma pergunta para entrar com a senha"; return; }
+    HIST=j.itens||[]; $("#hist-modo").textContent="compartilhado com a equipe"; }
+  catch(e){ $("#hist-modo").textContent="indisponível agora"; }
   renderHist();
 }
-$("#btn-salvar").onclick=async()=>{
-  const resposta=$("#resposta").value.trim(), pergunta=perguntaAtual||$("#pergunta").value.trim();
-  if(!pergunta||!resposta){ toast("Faltou a pergunta ou a resposta."); return; }
-  const item={ id:Date.now().toString(36), data:new Date().toISOString(), pergunta, resposta,
-    fundamento:$("#fundamento").value.trim(), autor:$("#autor").value.trim() };
-  localStorage.setItem("crt-autor",item.autor);
-  $("#btn-salvar").disabled=true;
-  try{
-    if(SCRIPT_URL){
-      await fetch(SCRIPT_URL,{method:"POST",body:new URLSearchParams({acao:"salvar",item:JSON.stringify(item)})});
-    }
-    const l=local(); l.unshift(item); localStorage.setItem(LS,JSON.stringify(l));
-    $("#ok-msg").textContent="✓ Salvo no histórico";
-    $("#resposta").value=""; $("#fundamento").value=""; delete $("#fundamento").dataset.manual; $("#pergunta").value=""; perguntaAtual="";
-    await carregar();
-  }catch(e){ toast("Não consegui salvar: "+e.message); }
-  $("#btn-salvar").disabled=false;
-};
 function renderHist(){
-  const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-  const q=norm($("#hist-busca").value.trim());
-  const f=HIST.filter(x=>!q||norm(x.pergunta+" "+x.resposta+" "+x.fundamento).includes(q));
+  const q=nrm($("#hist-busca").value.trim());
+  const f=HIST.filter(x=>!q||nrm(x.pergunta+" "+x.resposta+" "+x.fundamento).includes(q));
   $("#historico").innerHTML = f.length ? f.map(x=>`<div class="card qa">
     <div class="q">${esc(x.pergunta)}</div>
-    <div class="a">${esc(x.resposta)}</div>
+    <div class="a">${md(x.resposta.replace(/\n?FUNDAMENTO\s*[:：][\s\S]*$/i,""))}</div>
     ${x.fundamento?`<div class="fund"><b>Fundamento:</b> ${esc(x.fundamento)}</div>`:""}
     <div class="rod"><span>${new Date(x.data).toLocaleDateString("pt-BR")}${x.autor?" · "+esc(x.autor):""}</span>
     <button class="ver">Ver resposta completa</button><button class="copy">Copiar</button></div></div>`).join("")
-    : `<div class="vazio">${HIST.length?"Nada encontrado.":"Nenhuma pergunta salva ainda. A primeira resposta que você salvar aparece aqui."}</div>`;
+    : `<div class="vazio">${HIST.length?"Nada encontrado.":"Nenhuma pergunta respondida ainda."}</div>`;
   document.querySelectorAll(".qa").forEach((el,i)=>{
     el.querySelector(".ver").onclick=e=>{ const a=el.querySelector(".a"); a.classList.toggle("aberto"); e.target.textContent=a.classList.contains("aberto")?"Recolher":"Ver resposta completa"; };
-    el.querySelector(".copy").onclick=async()=>{ const x=f[i]; await copiar(`${x.pergunta}\n\n${x.resposta}${x.fundamento?"\n\nFundamento: "+x.fundamento:""}`); toast("Copiado."); };
+    el.querySelector(".copy").onclick=async()=>{ const x=f[i]; await copiar(`${x.pergunta}\n\n${x.resposta}`); toast("Copiado."); };
   });
 }
 $("#hist-busca").addEventListener("input",renderHist);
