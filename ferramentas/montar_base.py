@@ -79,3 +79,35 @@ for k,a in enumerate(d):
 for a in d:
     a['sec']=re.sub(r'\s+',' ',a['sec']).strip()[:140]
 json.dump(d,open('../../base/legislacao.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+
+# ---------- Atos Conjuntos RFB/CGIBS (lista oficial do Comitê Gestor) ----------
+import pymupdf, html as _h
+def atos_conjuntos():
+    req=urllib.request.Request('https://cgibs.gov.br/atos-conjuntos',headers={'User-Agent':'Mozilla/5.0'})
+    pg=urllib.request.urlopen(req,timeout=120).read().decode('utf-8','replace')
+    pg=re.sub(r'(?is)<(script|style).*?</\1>','',pg)
+    pg=re.sub(r'(?is)<a[^>]+href="([^"]+\.pdf)"[^>]*>',lambda m:'\n@@LINK '+m.group(1)+'\n',pg)
+    t=_h.unescape(re.sub(r'<[^>]+>','\n',pg)).replace('\xa0',' ')
+    out=[]
+    for b in re.split(r'\n(?=ATO CONJUNTO RFB/CGIBS N)',t)[1:]:
+        tit=b.strip().split('\n')[0].strip(); m=re.search(r'N[ºo°]\s*(\d+),? DE .*?(\d{4})',tit)
+        lk=re.search(r'@@LINK (\S+)',b)
+        if not (m and lk): continue
+        url=lk.group(1); url=('https://cgibs.gov.br'+url) if url.startswith('/') else url
+        nome=f'Ato Conjunto RFB/CGIBS {m.group(1)}/{m.group(2)}'
+        try:
+            pdf=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=120).read()
+            txt=' '.join(pg_.get_text() for pg_ in pymupdf.open(stream=pdf,filetype='pdf'))
+        except Exception as e:
+            print('falhou',nome,e); continue
+        txt=re.sub(r'\s+',' ',txt).replace('\xad','')
+        i=txt.find('Art. 1')
+        if i<0: print('sem texto (PDF digitalizado):',nome); continue
+        arts=artigos(txt[i:],nome)
+        for a in arts: a['sec']=tit[:140]
+        out+=arts; print(nome,len(arts),'artigos')
+    return out
+d=json.load(open('../../base/legislacao.json',encoding='utf-8'))
+d=[a for a in d if not a['lei'].startswith('Ato Conjunto')]+atos_conjuntos()
+json.dump(d,open('../../base/legislacao.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print('total',len(d))

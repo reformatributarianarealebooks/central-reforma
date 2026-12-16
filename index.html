@@ -305,6 +305,12 @@ footer img{height:26px}
         <p>Normas publicadas e projetos em andamento, da mais recente para a mais antiga.</p>
       </div>
     </div>
+    <div class="filtro-crono" id="leg-chips" style="margin-bottom:12px;flex-wrap:wrap">
+      <button class="btn-chip on" data-t="">Tudo</button>
+      <button class="btn-chip" data-t="normas">Leis, decretos e resoluções</button>
+      <button class="btn-chip" data-t="Ato Conjunto">Atos Conjuntos RFB/CGIBS</button>
+      <button class="btn-chip" data-t="Ato Técnico Conjunto">Atos Técnicos Conjuntos</button>
+    </div>
     <div class="leg-tools">
       <input id="leg-busca" type="search" placeholder="Buscar por número, tema ou palavra (ex.: split payment, 214, cooperativas)">
       <select id="leg-tipo"><option value="">Todos os tipos</option></select>
@@ -338,7 +344,7 @@ footer img{height:26px}
       <div class="card box">
         <h3 style="font-size:17px;margin-bottom:14px">Como a resposta é feita</h3>
         <ol class="passos">
-          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026 e da Constituição/ADCT da Reforma: <span id="base-qtd">836</span> dispositivos.</li>
+          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026 e da Constituição/ADCT da Reforma e dos <b>Atos Conjuntos RFB/CGIBS</b>: <span id="base-qtd">1.113</span> dispositivos.</li>
           <li>Os artigos encontrados vão para a IA (<b>Gemini, camada gratuita</b>), que redige a resposta citando <b>só esses dispositivos</b>, sem inventar número de artigo.</li>
           <li>A resposta fica salva no histórico da equipe, com os artigos usados.</li>
         </ol>
@@ -490,8 +496,8 @@ $("#upd-qtd").textContent = `${D.legislacao.length} normas e projetos`;
   const sitCls={"Em vigor":"vigor","Em tramitação":"tram","Alterada":"alt","Revogada":"rev"};
   const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
   function render(){
-    const q=norm($("#leg-busca").value.trim()), t=$("#leg-tipo").value, s=$("#leg-sit").value;
-    const f=L.filter(x=>(!t||x.tipo===t)&&(!s||x.situacao===s)&&(!q||norm([x.nome,x.tipo,x.ementa,...x.dispositivos].join(" ")).includes(q)));
+    const q=norm($("#leg-busca").value.trim()), t=$("#leg-tipo").dataset.grupo==="normas"?"normas":$("#leg-tipo").value, s=$("#leg-sit").value;
+    const f=L.filter(x=>(!t||x.tipo===t||(t==="normas"&&!/^Ato/.test(x.tipo)))&&(!s||x.situacao===s)&&(!q||norm([x.nome,x.tipo,x.ementa,...x.dispositivos].join(" ")).includes(q)));
     $("#leis").innerHTML = f.map(x=>{
       const novo = dias(x.data)>=-30 ? `<span class="pill novo">novo</span>` : "";
       return `<article class="card lei"><div class="meta"><span class="tipo">${esc(x.tipo)}</span>·<span>${fmt(x.data)}</span>
@@ -504,6 +510,12 @@ $("#upd-qtd").textContent = `${D.legislacao.length} normas e projetos`;
     document.querySelectorAll("[data-perg]").forEach(b=>b.onclick=()=>{ $("#pergunta").value=`Quais são as principais mudanças trazidas pela ${b.dataset.perg}? Indique os artigos.`; location.hash="#perguntas"; $("#pergunta").focus(); });
   }
   ["#leg-busca","#leg-tipo","#leg-sit"].forEach(s=>$(s).addEventListener("input",render));
+  document.querySelectorAll("#leg-chips .btn-chip").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#leg-chips .btn-chip").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    const t=b.dataset.t; if(t!=="normas"){ $("#leg-tipo").value=t; } else { $("#leg-tipo").value=""; }
+    $("#leg-tipo").dataset.grupo=t; render();
+  });
+  $("#leg-tipo").addEventListener("input",()=>{ $("#leg-tipo").dataset.grupo=""; document.querySelectorAll("#leg-chips .btn-chip").forEach((x,i)=>x.classList.toggle("on",i===0&&!$("#leg-tipo").value)); });
   render();
 })();
 
@@ -535,19 +547,24 @@ const SIN = [
   [/nota fiscal|documento fiscal/, "documento fiscal eletronico emissao"],
   [/fato gerador|incide|incidencia/, "incidem operacoes onerosas fato gerador"],
   [/base de calculo/, "base calculo valor operacao"],
+  [/prazo|\bvenc|recolh|\bpag/, "saldo recolher periodos apuracao pago ultimo dia util regime transitorio recolhimento"],
+  [/obrigator|emiss|nfs-?e|nf-?e\b|nota/, "obrigatoriedade emissao documentos fiscais eletronicos"],
+  [/conformidade|pnct/, "programa nacional conformidade tributaria"],
   [/reducao de 60|60%/, "reducao sessenta por cento"], [/reducao de 30|30%/, "reducao trinta por cento"]
 ];
 let BASE=null, DF=null, AVG=0;
+const ALTERACOES=[["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 7/2026|1"]];
 async function carregarBase(){
   if (BASE) return;
   const r = await fetch("base/legislacao.json"); BASE = await r.json();
   DF = new Map(); let tot=0;
   BASE.forEach(d=>{
+    if(d.lei==="Ato Conjunto RFB/CGIBS 4/2026") d.sec="ATENÇÃO: várias datas foram alteradas pelo Ato Conjunto RFB/CGIBS 7/2026 · "+d.sec;
     const ts = toks(d.sec+" "+d.sec+" "+d.sec+" "+d.txt.slice(0,8000)); d._n=nrm(d.sec+" "+d.txt).replace(/[^a-z0-9]+/g," "); d._len=ts.length; tot+=ts.length;
     const tf=new Map(); ts.forEach(t=>tf.set(t,(tf.get(t)||0)+1)); d._tf=tf;
     tf.forEach((_,t)=>DF.set(t,(DF.get(t)||0)+1));
   });
-  AVG = tot/BASE.length; $("#base-qtd").textContent = BASE.length;
+  AVG = tot/BASE.length; $("#base-qtd").textContent = BASE.length.toLocaleString("pt-BR");
 }
 function expandir(q){ const n=nrm(q); let extra=""; SIN.forEach(([re,t])=>{ if(re.test(n)) extra+=" "+t; }); return q+extra; }
 function buscar(q, k=10, artigosSug=[]){
@@ -566,8 +583,17 @@ function buscar(q, k=10, artigosSug=[]){
   /* menção direta: "art. 127" (da LC 214, salvo se citar outra) */
   const n=nrm(q); const lei=/227/.test(n)?"LC 227/2026":/adct/.test(n)?"ADCT":/constitui|\bcf\b/.test(n)?"CF/1988":"LC 214/2025";
   const diretos=[...n.matchAll(/art(?:igo|\.)?\s*(\d+(?:-[a-z])?)/g)].map(m=>m[1].toUpperCase()).concat(artigosSug.map(String));
+  const atoM=[...n.matchAll(/ato\s+(?:tecnico\s+)?conjunto[^0-9]{0,25}(\d+)/g)].map(m=>m[1]);
+  atoM.forEach(num=>BASE.forEach((d,i)=>{ if(new RegExp("^Ato Conjunto RFB/CGIBS "+num+"/").test(d.lei)) sc.set(i,(sc.get(i)||0)+25); }));
+  if(atoM.length) diretos.length=0;
   diretos.forEach((a,j)=>{ const i=BASE.findIndex(d=>d.lei===(j<diretos.length-artigosSug.length?lei:"LC 214/2025") && d.art===a); if(i>=0) sc.set(i,(sc.get(i)||0)+ (j<diretos.length-artigosSug.length?100:8)); });
-  return [...sc.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(([i])=>BASE[i]);
+  let res=[...sc.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(([i])=>BASE[i]);
+  /* norma alterada: traz junto a alteradora */
+  ALTERACOES.forEach(([de,para])=>{
+    const i=res.findIndex(d=>d.lei+"|"+d.art===de), j=res.findIndex(d=>d.lei+"|"+d.art===para);
+    if(i>=0 && j<0){ const alt=BASE.find(d=>d.lei+"|"+d.art===para); if(alt){ res.splice(i+1,0,alt); res=res.slice(0,k); } }
+  });
+  return res;
 }
 const rotulo = d => `${d.lei}, ${/^Anexo/.test(d.art)?d.art:"art. "+d.art}`;
 function md(t){
@@ -580,7 +606,7 @@ function artigosHTML(lista, titulo){
     <div class="art-txt">${esc(d.txt)}</div></details>`).join("")}</div>`;
 }
 function recentes(){
-  return D.legislacao.filter(x=>x.data>="2026-01-14").map(x=>`- ${x.nome} (${fmt(x.data)}, ${x.situacao}): ${x.ementa}`).join("\n");
+  return D.legislacao.filter(x=>x.data>="2026-01-14" && !/^Ato/.test(x.tipo)).map(x=>`- ${x.nome} (${fmt(x.data)}, ${x.situacao}): ${x.ementa}`).join("\n");
 }
 const SENHA = () => localStorage.getItem("crt-senha")||"";
 async function chamar(dados){

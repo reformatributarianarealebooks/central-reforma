@@ -97,7 +97,7 @@ function gemini_(sistema, texto, temperatura) {
 }
 
 function termos_(pergunta) {
-  const sis = 'Você ajuda a localizar dispositivos na legislação da Reforma Tributária do consumo (EC 132/2023, LC 214/2025, LC 227/2026).';
+  const sis = 'Você ajuda a localizar dispositivos na legislação da Reforma Tributária do consumo (EC 132/2023, LC 214/2025, LC 227/2026, regulamentos e Atos Conjuntos RFB/CGIBS).';
   const txt = 'Pergunta: ' + String(pergunta).slice(0, 2000) +
     '\n\nResponda em exatamente duas linhas, sem mais nada:\n' +
     'TERMOS: até 15 palavras ou expressões como aparecem no texto da lei (vocabulário legal), separadas por vírgula\n' +
@@ -116,9 +116,10 @@ function responder_(p) {
     'REGRAS:\n' +
     '1. Responda SOMENTE com base nos TRECHOS DE LEGISLAÇÃO e nas ATUALIZAÇÕES RECENTES fornecidos. Não cite artigo, lei ou número que não esteja nos trechos.\n' +
     '2. Para cada afirmação, indique a norma e o dispositivo exato (art., §, inciso, alínea), ex.: "LC 214/2025, art. 127, § 1º".\n' +
-    '3. Se os trechos não forem suficientes para responder com segurança, diga isso claramente e indique o que falta verificar. Nunca invente.\n' +
-    '4. Diga desde quando a regra vale, quando o texto permitir (atenção às regras de transição 2026-2033).\n' +
-    '5. Português claro, para advogados. Formato:\n' +
+    '3. Quando um ato altera outro (ex.: Ato Conjunto 7/2026 altera o Ato Conjunto 4/2026), vale a redação mais recente; diga qual data/regra está em vigor.\n' +
+    '4. Se os trechos não forem suficientes para responder com segurança, diga isso claramente e indique o que falta verificar. Nunca invente.\n' +
+    '5. Diga desde quando a regra vale, quando o texto permitir (atenção às regras de transição 2026-2033).\n' +
+    '6. Português claro, para advogados. Formato:\n' +
     '**Resposta direta:** 2 a 4 linhas.\n' +
     '**Explicação:** tópicos curtos com o dispositivo de cada um.\n' +
     '**Atenção:** exceções, pendências de regulamentação ou divergências (omita se não houver).\n' +
