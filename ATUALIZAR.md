@@ -28,3 +28,4 @@ Tudo o que muda fica em **dados.js**. O index.html só lê esse arquivo.
 - 2026-12-16 · Criação do site. Base inicial com 13 normas e projetos (EC 132 até Res. SF 61/2026).
 - 2026-12-16 · Motor de perguntas: busca no texto integral (836 dispositivos) + resposta pelo Gemini gratuito via Apps Script (substitui o ChatGPT).
 - 2026-12-16 · Incluídos os 15 Atos Conjuntos RFB/CGIBS (texto integral no motor de perguntas, exceto o nº 2, PDF digitalizado) e os 15 Atos Técnicos Conjuntos (resumo + link); cronograma com prazos dos Atos 1, 4, 5, 7, 8 e 15.
+- 2026-12-17 · Sem novidades (conferidas as listas de Atos Conjuntos, Atos Técnicos e Resoluções do CGIBS; Res. CGIBS 24/2026 é administrativa e não entrou; PL 6.155/2026 segue em tramitação).
