@@ -3,6 +3,8 @@ compiladas da Câmara. Uso, dentro da pasta do site:
     python -I -X utf8 ferramentas/montar_base.py
 Baixa os textos atualizados, divide por artigo e grava base/legislacao.json."""
 import os, urllib.request
+# cabeçalhos de navegador: CGIBS e Planalto recusam pedidos com User-Agent curto
+HDR={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36','Accept':'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'pt-BR,pt;q=0.9'}
 FONTES = {
  'lc214.html': 'https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html',
  'lc227.html': 'https://www2.camara.leg.br/legin/fed/leicom/2026/leicomplementar-227-13-janeiro-2026-798657-normaatualizada-pl.html',
@@ -12,7 +14,7 @@ FONTES = {
 os.makedirs('ferramentas/_fontes', exist_ok=True)
 os.chdir('ferramentas/_fontes')
 for nome, url in FONTES.items():
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    req = urllib.request.Request(url, headers=HDR)
     open(nome, 'wb').write(urllib.request.urlopen(req, timeout=120).read())
     print('baixado', nome)
 import re, html, json, sys
@@ -83,7 +85,7 @@ json.dump(d,open('../../base/legislacao.json','w',encoding='utf-8'),ensure_ascii
 # ---------- Atos Conjuntos RFB/CGIBS (lista oficial do Comitê Gestor) ----------
 import pymupdf, html as _h
 def atos_conjuntos():
-    req=urllib.request.Request('https://cgibs.gov.br/atos-conjuntos',headers={'User-Agent':'Mozilla/5.0'})
+    req=urllib.request.Request('https://cgibs.gov.br/atos-conjuntos',headers=HDR)
     pg=urllib.request.urlopen(req,timeout=120).read().decode('utf-8','replace')
     pg=re.sub(r'(?is)<(script|style).*?</\1>','',pg)
     pg=re.sub(r'(?is)<a[^>]+href="([^"]+\.pdf)"[^>]*>',lambda m:'\n@@LINK '+m.group(1)+'\n',pg)
@@ -96,7 +98,7 @@ def atos_conjuntos():
         url=lk.group(1); url=('https://cgibs.gov.br'+url) if url.startswith('/') else url
         nome=f'Ato Conjunto RFB/CGIBS {m.group(1)}/{m.group(2)}'
         try:
-            pdf=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=120).read()
+            pdf=urllib.request.urlopen(urllib.request.Request(url,headers=HDR),timeout=120).read()
             txt=' '.join(pg_.get_text() for pg_ in pymupdf.open(stream=pdf,filetype='pdf'))
         except Exception as e:
             print('falhou',nome,e); continue
@@ -109,5 +111,45 @@ def atos_conjuntos():
     return out
 d=json.load(open('../../base/legislacao.json',encoding='utf-8'))
 d=[a for a in d if not a['lei'].startswith('Ato Conjunto')]+atos_conjuntos()
+
+# ---------- Leis do Planalto (só os trechos da Reforma) e comunicados oficiais ----------
+def baixa(url):
+    b=urllib.request.urlopen(urllib.request.Request(url,headers=HDR),timeout=120).read()
+    for enc in ('utf-8','cp1252'):
+        try: s=b.decode(enc); break
+        except UnicodeDecodeError: pass
+    s=re.sub(r'(?is)<(script|style|head).*?</\1>','',s)
+    s=re.sub(r'(?is)<(strike|s|del)\b.*?</\1>','',s)   # texto revogado/alterado riscado
+    s=re.sub(r'(?i)<br\s*/?>|</p>|</div>|</h\d>|</tr>',' \n',s)
+    t=_h.unescape(re.sub(r'<[^>]+>',' ',s)).replace('\xad','').replace('\xa0',' ')
+    return re.sub(r'\s+',' ',t)
+PLANALTO=[  # (rótulo, url, primeiro art., último art. ou None, seção)
+ ('Lei 15.588/2026','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm',17,32,'Capítulo IV: Regime de Implementação Gradual do Imposto Seletivo (efeitos a partir de 2/2/2027 pela lei; 1º/3/2027 pelo acordo no STF)'),
+ ('Lei 15.588/2026','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm',40,40,'Disposições finais: produção de efeitos'),
+ ('LC 242/2026','https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm',1,None,'LC 242/2026: transporte aéreo, resíduos sólidos, PDP do SUS, fomento cultural (altera a LC 214)'),
+]
+cache={}
+d=[a for a in d if a['lei'] not in {x[0] for x in PLANALTO} and not a['lei'].startswith('Comunicado')]
+for lei,url,ini,fim,sec in PLANALTO:
+    try:
+        t=cache.get(url) or baixa(url); cache[url]=t
+    except Exception as e:
+        print('falhou',lei,e); continue
+    i=t.find('Art. 1'); arts=artigos(t[i:],lei)
+    arts=[a for a in arts if int(re.match(r'\d+',a['art']).group())>=ini and (fim is None or int(re.match(r'\d+',a['art']).group())<=fim)]
+    for a in arts: a['sec']=sec[:140]; a['txt']=a['txt'][:6000]
+    d+=arts; print(lei,len(arts),'artigos')
+COMUNICADOS=[('Comunicado RFB/CGIBS 23/12/2026','https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria','Adiamento da Reforma para 1º/3/2027 (acordo homologado no STF, ADIs 8.053 e 8.071)')]
+for lei,url,sec in COMUNICADOS:
+    try: t=baixa(url)
+    except Exception as e: print('falhou',lei,e); continue
+    a=t.find('Em cumprimento ao Acordo'); b=t.find('PERGUNTAS E RESPOSTAS',a); c=min([k for k in (t.find(m,b) for m in (' Institucional Quem somos',' Utilizamos cookies',' Termos de Uso')) if k>0] or [len(t)])
+    if a<0 or b<0: print('comunicado: estrutura mudou',lei); continue
+    itens=re.split(r'\s(?=\d\.(?:\d\.)?\s)',t[a:b])
+    out=[{'lei':lei,'art':'introdução','sec':sec,'txt':itens[0].strip()}]
+    out+=[{'lei':lei,'art':'item '+x.split(' ',1)[0].rstrip('.'),'sec':sec,'txt':x.strip()} for x in itens[1:]]
+    for k,q in enumerate(re.split(r'(?=Pergunta:)',t[b:c])[1:],1):
+        out.append({'lei':lei,'art':f'pergunta {k}','sec':sec+' · Perguntas e respostas','txt':q.strip()[:4000]})
+    d+=out; print(lei,len(out),'trechos')
 json.dump(d,open('../../base/legislacao.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('total',len(d))

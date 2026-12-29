@@ -344,7 +344,7 @@ footer img{height:26px}
       <div class="card box">
         <h3 style="font-size:17px;margin-bottom:14px">Como a resposta é feita</h3>
         <ol class="passos">
-          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026 e da Constituição/ADCT da Reforma e dos <b>Atos Conjuntos RFB/CGIBS</b>: <span id="base-qtd">1.113</span> dispositivos.</li>
+          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026, da LC 242/2026, do capítulo do Imposto Seletivo da Lei 15.588/2026, da Constituição/ADCT da Reforma, dos <b>Atos Conjuntos RFB/CGIBS</b> e do comunicado RFB/CGIBS sobre o adiamento: <span id="base-qtd">1.241</span> dispositivos.</li>
           <li>Os artigos encontrados vão para a IA (<b>Gemini, camada gratuita</b>), que redige a resposta citando <b>só esses dispositivos</b>, sem inventar número de artigo.</li>
           <li>A resposta fica salva no histórico da equipe, com os artigos usados.</li>
         </ol>
@@ -411,7 +411,7 @@ $("#upd-qtd").textContent = `${D.legislacao.length} normas e projetos`;
   const fases = [
     {ini:2023,fim:2025,rot:"2023–2025",itens:["EC 132/2023","LC 214/2025","Preparação e regulamentação"]},
     {ini:2026,fim:2026,rot:"2026",itens:["Ano-teste: CBS 0,9% e IBS 0,1%","Destaque em nota fiscal","Recolhimento dispensado"]},
-    {ini:2027,fim:2028,rot:"2027–2028",itens:["CBS plena (ref. 10,5% em 2027)","Fim de PIS/Cofins; IPI zerado","IS a partir de 2/2/2027","IBS a 0,1%"]},
+    {ini:2027,fim:2028,rot:"2027–2028",itens:["CBS a partir de 1º/3/2027 (ref. 10,5%)","PIS/Cofins até 28/2/2027; depois IPI zerado (exceto ZFM e IS)","IS a partir de 1º/3/2027","IBS a 0,1%"]},
     {ini:2029,fim:2032,rot:"2029–2032",itens:["ICMS/ISS: −10%, −20%, −30%, −40%","IBS sobe na mesma medida"]},
     {ini:2033,fim:2033,rot:"2033",itens:["ICMS e ISS extintos","IBS e CBS plenos"]}
   ];
@@ -550,16 +550,21 @@ const SIN = [
   [/prazo|\bvenc|recolh|\bpag/, "saldo recolher periodos apuracao pago ultimo dia util regime transitorio recolhimento"],
   [/obrigator|emiss|nfs-?e|nf-?e\b|nota/, "obrigatoriedade emissao documentos fiscais eletronicos"],
   [/conformidade|pnct/, "programa nacional conformidade tributaria"],
+  [/come[cç]|inici|adia|adiad|vigor|vigenc|vale a partir|cobranc/, "inicio definitivo improrrogavel incidencia cobranca marco 2027 acordo adiamento"],
+  [/\bipi\b|industrializad/, "imposto produtos industrializados inciso iv caput art 153 aliquotas reduzidas zero"],
+  [/destac/, "destaque cbs ibs documentos fiscais teste aliquotas reais"],
   [/reducao de 60|60%/, "reducao sessenta por cento"], [/reducao de 30|30%/, "reducao trinta por cento"]
 ];
 let BASE=null, DF=null, AVG=0;
-const ALTERACOES=[["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 7/2026|1"]];
+const ALTERACOES=[["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 7/2026|1"],["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["Ato Conjunto RFB/CGIBS 7/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["ADCT|126","ADCT|126-A"]];
 async function carregarBase(){
   if (BASE) return;
   const r = await fetch("base/legislacao.json"); BASE = await r.json();
   DF = new Map(); let tot=0;
   BASE.forEach(d=>{
-    if(d.lei==="Ato Conjunto RFB/CGIBS 4/2026") d.sec="ATENÇÃO: várias datas foram alteradas pelo Ato Conjunto RFB/CGIBS 7/2026 · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 4/2026") d.sec="ATENÇÃO: várias datas foram alteradas pelos Atos Conjuntos RFB/CGIBS 7/2026 e 27/2026 · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 7/2026") d.sec="ATENÇÃO: datas de locação, condomínio, bens imateriais e Simples Nacional alteradas pelo Ato Conjunto RFB/CGIBS 27/2026 · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 15/2026") d.sec="ATENÇÃO: datas pensadas para início em jan./2027; a Reforma foi adiada para 1º/3/2027 (acordo no STF) e o ato será ajustado · "+d.sec;
     const ts = toks(d.sec+" "+d.sec+" "+d.sec+" "+d.txt.slice(0,8000)); d._n=nrm(d.sec+" "+d.txt).replace(/[^a-z0-9]+/g," "); d._len=ts.length; tot+=ts.length;
     const tf=new Map(); ts.forEach(t=>tf.set(t,(tf.get(t)||0)+1)); d._tf=tf;
     tf.forEach((_,t)=>DF.set(t,(DF.get(t)||0)+1));
@@ -595,7 +600,7 @@ function buscar(q, k=10, artigosSug=[]){
   });
   return res;
 }
-const rotulo = d => `${d.lei}, ${/^Anexo/.test(d.art)?d.art:"art. "+d.art}`;
+const rotulo = d => `${d.lei}, ${/^\d/.test(d.art)?"art. "+d.art:d.art}`;
 function md(t){
   let h=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#{1,4}\s*(.+)$/gm,"<b>$1</b>");
   h=h.replace(/^(\s*)[-*•]\s+(.+)$/gm,"$1<li>$2</li>").replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g,"<ul>$1</ul>");
