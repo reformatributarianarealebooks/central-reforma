@@ -24,6 +24,14 @@ Tudo o que muda fica em **dados.js**. O index.html só lê esse arquivo.
 8. `git add -A && git commit -m "Atualização da base: <resumo ou 'sem novidades'>" && git push`
 9. Registrar no fim deste arquivo, em "Histórico", uma linha: data · o que entrou.
 
+## Newsletter semanal (clientes)
+Seção "Newsletter" do site: rascunho visual montado a partir de `newsletter` em dados.js.
+1. Toda semana, depois da rodada de verificação, acrescentar uma edição em `newsletter` (numero seguinte; ini = dia seguinte ao fim da edição anterior; fim = domingo; envio = data prevista; status "Rascunho").
+2. Escrever para o CLIENTE (linguagem simples, sem jargão interno): assunto, preheader, abertura, até 6 destaques (tag, cor, ids das normas de `legislacao` comentadas, titulo, texto, acao, fonte, link) e checklist "O que fazer agora". As demais normas do período e as próximas datas do cronograma entram sozinhas.
+3. Semana sem edição escrita: o site mostra um rascunho automático com as normas novas; serve de ponto de partida.
+4. Nunca pôr nome de cliente nem e-mail em dados.js (o site é público). A lista de destinatários fica em `Radar da Reforma\newsletter-clientes\destinatarios.csv`, fora do repositório.
+5. Envio: só com o "ok" da equipe na semana. No site, "Copiar e-mail para o Outlook" + "Copiar assunto"; clientes em Cco.
+
 ## Pendências a acompanhar
 - Ajuste do Ato Conjunto 15/2026 (datas de recolhimento) e do Ato Conjunto 5/2026 (Programa de Conformidade até 28/2/2027) ao início em 1º/3/2027: o comunicado RFB/CGIBS de 23/12/2026 promete os ajustes. Quando saírem, corrigir os itens do cronograma de 2026-12-31 e 2027-04-30, o alerta de recolhimento e o prefixo "ATENÇÃO" do Ato 15 em carregarBase (index.html).
 - Referendo do Plenário do STF sobre o acordo (ADIs 8.053 e 8.071; Min. Dino pediu destaque). Se o Plenário mudar a decisão, revisar cronograma, alertas e mapa.
@@ -35,3 +43,4 @@ Tudo o que muda fica em **dados.js**. O index.html só lê esse arquivo.
 - 2026-12-16 · Incluídos os 15 Atos Conjuntos RFB/CGIBS (texto integral no motor de perguntas, exceto o nº 2, PDF digitalizado) e os 15 Atos Técnicos Conjuntos (resumo + link); cronograma com prazos dos Atos 1, 4, 5, 7, 8 e 15.
 - 2026-12-17 · Sem novidades (conferidas as listas de Atos Conjuntos, Atos Técnicos e Resoluções do CGIBS; Res. CGIBS 24/2026 é administrativa e não entrou; PL 6.155/2026 segue em tramitação).
 - 2026-12-29 · Adiamento da Reforma para 1º/3/2027 (acordo homologado no STF, ADIs 8.053 e 8.071, e comunicado RFB/CGIBS de 23/12); EC 143/2026 (IPI nos produtos do IS); Lei 15.588/2026 (ex-PL 6.155, alíquotas do IS); LC 242/2026 (transporte aéreo e resíduos sólidos); ADI RFB 9 e 10/2026; Atos Conjuntos 16 a 27 (o 27 adia NFS-e de locação, condomínio, bens imateriais e o Simples Nacional para 1º/3/2027) e Atos Técnicos 16 e 17. Cronograma, alertas e mapa revistos; base de texto integral com 1.241 dispositivos.
+- 2026-12-29 · Criada a seção Newsletter (rascunho visual para clientes, cópia para o Outlook, prévia em computador/celular); edição nº 1 (14 a 28/12/2026) sobre o adiamento e as normas do período. Lista de clientes guardada fora do repositório.

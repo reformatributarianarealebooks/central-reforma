@@ -244,6 +244,120 @@ window.DADOS = {
   ],
 
   /* ---------------------------------------------------------------
+     NEWSLETTER SEMANAL (rascunho para clientes)
+     Uma edição por semana. ini/fim = período coberto; envio = data
+     prevista. destaques[].ids = ids de "legislacao" já comentados
+     (as demais normas do período entram sozinhas em "Outras normas").
+     Linguagem para o cliente; nunca pôr nome de cliente aqui.
+  --------------------------------------------------------------- */
+  newsletter: [
+    {
+      "numero": 1,
+      "ini": "2026-12-14",
+      "fim": "2026-12-28",
+      "envio": "2026-12-29",
+      "status": "Rascunho",
+      "assunto": "Reforma Tributária adiada para 1º de março de 2027: o que muda para a sua empresa",
+      "preheader": "STF homologa acordo; PIS/Cofins seguem até fevereiro; notas fiscais com alíquotas reais (em teste) a partir de 1º de janeiro.",
+      "abertura": "Esta é a primeira edição da nossa newsletter semanal sobre a Reforma Tributária do Consumo. As duas últimas semanas trouxeram a maior mudança desde a regulamentação: o início da CBS, do IBS e do Imposto Seletivo foi adiado para 1º de março de 2027. Abaixo, resumimos o que foi publicado, o que muda na prática e as próximas datas.",
+      "destaques": [
+        {
+          "tag": "Adiamento",
+          "cor": "#e3232e",
+          "ids": [
+            "stf-adiamento"
+          ],
+          "titulo": "CBS, IBS e Imposto Seletivo passam a valer em 1º de março de 2027",
+          "texto": "O STF homologou, em 21/12, acordo entre a União, o Comitê Gestor do IBS e as confederações empresariais (ADIs 8.053 e 8.071). A nova data foi declarada definitiva e improrrogável. Até 28/2/2027 continuam PIS/Cofins, IPI e IOF-Seguros, com as mesmas regras e obrigações de hoje. A decisão vale desde já, mas ainda será analisada pelo Plenário do STF.",
+          "acao": "Manter a apuração e as escriturações de PIS/Cofins e IPI em janeiro e fevereiro de 2027. Os créditos de PIS/Cofins desses dois meses poderão ser aproveitados na CBS a partir de março.",
+          "fonte": "Comunicado conjunto Receita Federal e Comitê Gestor do IBS, 23/12/2026",
+          "link": "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+        },
+        {
+          "tag": "Documentos fiscais",
+          "cor": "#242442",
+          "ids": [
+            "ac27"
+          ],
+          "titulo": "Notas fiscais: alíquotas reais a partir de 1º de janeiro, ainda em teste",
+          "texto": "O cronograma de emissão dos documentos fiscais foi mantido. A partir de 1º/1/2027, o destaque deve usar as alíquotas reais (CBS 10,4% e IBS 0,1%, com redutores), sem cobrança até 28/2/2027. O Ato Conjunto 27/2026 adiou para 1º/3/2027 a NFS-e de locações, condomínios e bens imateriais e todos os documentos do Simples Nacional não optante pelo regime regular.",
+          "acao": "Revisar a parametrização do ERP e dos emissores para as alíquotas reais. Erros de destaque até 28/2/2027 não geram penalidade para quem cumpre o Programa de Conformidade.",
+          "fonte": "Ato Conjunto RFB/CGIBS 27/2026; comunicado de 23/12/2026",
+          "link": "https://cgibs.gov.br/upload/arquivos/202612/23212123-ato-conjunto-rfb-cgibs-27pdf-261223-212048.pdf"
+        },
+        {
+          "tag": "Imposto Seletivo",
+          "cor": "#d99a1a",
+          "ids": [
+            "lei15588",
+            "ec143"
+          ],
+          "titulo": "Alíquotas do Imposto Seletivo definidas; IPI segue nos mesmos produtos até o IS começar",
+          "texto": "A Lei 15.588/2026 fixou as alíquotas do Imposto Seletivo para 2027 (veículos, aeronaves, embarcações, bebidas, fumígenos, minerais e apostas). Com o acordo, a cobrança começa em 1º/3/2027. A EC 143/2026 garante que o IPI continue incidindo sobre esses produtos até lá, sem lacuna.",
+          "acao": "Fabricantes e importadores de produtos sujeitos ao IS devem preparar o destaque do imposto a partir de março; até lá, só IPI.",
+          "fonte": "Lei 15.588/2026; Emenda Constitucional 143/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm"
+        },
+        {
+          "tag": "Comércio exterior",
+          "cor": "#1f9e74",
+          "ids": [
+            "ac16",
+            "ac17",
+            "ac19",
+            "ac24",
+            "adirfb9"
+          ],
+          "titulo": "Exportação, importação e regimes aduaneiros: novas regras e prazo de habilitação",
+          "texto": "Comerciais exportadoras e industriais exportadores que quiserem a suspensão de CBS/IBS precisam estar habilitados até 28/2/2027 (Ato 24). O drawback suspensão dispensa habilitação até 30/6/2027 (Ato 17). Também saíram regras para o retorno de bens exportados (Ato 16) e as taxas que entram na base da importação (Ato 19). Habilitações antigas de PIS/Cofins e IPI, como Repetro e Reporto, continuam valendo (ADI RFB 9).",
+          "acao": "Quem vende com fim específico de exportação deve pedir a habilitação já em janeiro.",
+          "fonte": "Atos Conjuntos RFB/CGIBS 16, 17, 19 e 24/2026; ADI RFB 9/2026",
+          "link": "https://cgibs.gov.br/atos-conjuntos"
+        },
+        {
+          "tag": "Imóveis",
+          "cor": "#6b4fb0",
+          "ids": [
+            "ac20",
+            "ac21",
+            "ac25"
+          ],
+          "titulo": "Incorporação, loteamento e locação: créditos por obra e valor mínimo de mercado",
+          "texto": "Incorporadoras e loteadoras passam a alocar créditos por empreendimento, identificado no CIB-Obra (CNO enquanto o CIB-Obra não opera), e a recalcular o tributo quando o redutor de ajuste usou valores estimados. Em locações e cessões gratuitas ou abaixo do mercado, há valor mínimo mensal de 0,35% a 0,80% do valor de referência (residencial) e de 0,45% a 1% (não residencial).",
+          "acao": "Revisar contratos de locação entre partes relacionadas e a estrutura de centros de custo dos empreendimentos.",
+          "fonte": "Atos Conjuntos RFB/CGIBS 20, 21 e 25/2026",
+          "link": "https://cgibs.gov.br/atos-conjuntos"
+        },
+        {
+          "tag": "Setores",
+          "cor": "#3d4fb0",
+          "ids": [
+            "lc242",
+            "adirfb10",
+            "ac22",
+            "ac23",
+            "ac26",
+            "ac18"
+          ],
+          "titulo": "Aviação, resíduos sólidos, seguros, petroquímica e Simples Nacional",
+          "texto": "A LC 242/2026 determina que a passagem aérea pague a alíquota da data de emissão do bilhete e cria o diferimento na cadeia de resíduos sólidos. Saíram ainda regras para seguros (Ato 23), nafta para centrais petroquímicas (Ato 26), automóveis para PcD e TEA (Ato 22) e Reporto (Ato 18). Empresas do Simples que optarem pelo regime regular da CBS podem usar o crédito presumido sobre estoques (ADI RFB 10).",
+          "acao": "",
+          "fonte": "LC 242/2026; ADI RFB 10/2026; Atos Conjuntos RFB/CGIBS 18, 22, 23 e 26/2026",
+          "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm"
+        }
+      ],
+      "checklist": [
+        "Configurar o destaque de CBS (10,4%) e IBS (0,1%) nos documentos fiscais a partir de 1º/1/2027.",
+        "Manter PIS/Cofins, IPI e IOF-Seguros em janeiro e fevereiro de 2027, com as escriturações de sempre.",
+        "Usar o ambiente piloto da Receita para testar emissão, apuração e pagamento (PCONT e RAD).",
+        "Comerciais exportadoras: pedir a habilitação para a suspensão até 28/2/2027.",
+        "Regularizar o CNPJ (inclusive o técnico) até 28/2/2027.",
+        "Acompanhar o ajuste das datas de recolhimento (Ato Conjunto 15/2026), que será republicado."
+      ]
+    }
+  ],
+
+  /* ---------------------------------------------------------------
      MAPA MENTAL: ramos ao redor do tema central.
      Cada item: t = título, d = explicação, f = fundamento
   --------------------------------------------------------------- */

@@ -197,6 +197,36 @@ textarea:focus,.ask input:focus,.leg-tools input:focus{outline:2px solid rgba(22
 .carregando{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500}
 .spin{width:18px;height:18px;border:3px solid #e4e4ee;border-top-color:var(--red);border-radius:50%;animation:g .8s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
+/* ===== NEWSLETTER ===== */
+#newsletter{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);border-top:1px solid var(--line)}
+.nl-grid{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+.nl-side{padding:18px 18px 16px;position:sticky;top:78px}
+.nl-side h3{font-size:16px;margin-bottom:10px}
+.nl-ed{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.nl-ed button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.nl-ed button.on{border-color:var(--navy);box-shadow:0 0 0 2px rgba(36,36,66,.12);background:#f7f7fb}
+.nl-ed b{display:block;font:600 14px "Space Grotesk"}
+.nl-ed span{font-size:12.5px;color:var(--muted)}
+.nl-st{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:#fff3d6;color:#8a5a00;margin-left:6px;vertical-align:1px}
+.nl-st.auto{background:#eef2ff;color:#3d4fb0}
+.nl-meta{font-size:13.5px;border-top:1px dashed var(--line);padding-top:12px}
+.nl-meta dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);font-weight:700;margin-top:10px}
+.nl-meta dd{margin:2px 0 0}
+.nl-acts{display:grid;gap:8px;margin-top:16px}
+.nl-acts .btn{width:100%;justify-content:center}
+.nl-check{margin:14px 0 0;padding:12px 14px;background:#f6f6fa;border-radius:10px;font-size:13px;color:#3a3a52}
+.nl-check>b{display:block;margin-bottom:4px;color:var(--navy)}
+.nl-check ol{margin:0;padding-left:18px}.nl-check li{margin:3px 0}
+.nl-prev{position:relative;padding:0;overflow:hidden}
+.nl-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafafd;flex-wrap:wrap}
+.nl-bar .dots{display:flex;gap:6px}.nl-bar .dots i{width:11px;height:11px;border-radius:50%;background:#e2e2ea}
+.nl-bar .dots i:first-child{background:#ff6b6b}.nl-bar .dots i:nth-child(2){background:#ffc65c}.nl-bar .dots i:nth-child(3){background:#4cd18a}
+.nl-bar .assunto{font-size:13.5px;flex:1;min-width:200px;color:#3a3a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl-bar .assunto b{color:var(--ink)}
+.nl-stage{background:#e9ebf2;padding:22px 12px;display:flex;justify-content:center;position:relative;overflow:hidden}
+.nl-stage iframe{border:0;width:100%;max-width:700px;background:#eef0f5;border-radius:6px;box-shadow:0 10px 30px rgba(36,36,66,.15);transition:max-width .25s}
+.nl-stage.cel iframe{max-width:390px}
+.nl-ribbon{position:absolute;top:18px;right:-44px;transform:rotate(35deg);background:var(--gold);color:#fff;font:700 12px Inter;letter-spacing:2px;padding:6px 52px;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 footer{background:var(--navy);color:#c9c9de;padding:26px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:26px}
@@ -208,6 +238,7 @@ footer img{height:26px}
   .crono-grid,.ask{grid-template-columns:1fr}
   .mm{grid-template-columns:1fr;gap:14px}.mm svg{display:none}.mm .centro{order:-1}
   .leis{grid-template-columns:1fr}
+  .nl-grid{grid-template-columns:1fr}.nl-side{position:static}
   header.top nav{display:none}
 }
 @media (max-width:560px){
@@ -227,6 +258,7 @@ footer img{height:26px}
       <a href="#cronograma">Cronograma</a>
       <a href="#mapa">Mapa mental</a>
       <a href="#legislacao">Legislação</a>
+      <a href="#newsletter">Newsletter</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
   </div>
@@ -317,6 +349,51 @@ footer img{height:26px}
       <select id="leg-sit"><option value="">Todas as situações</option></select>
     </div>
     <div class="leis" id="leis"></div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Para os clientes · semanal</div>
+        <h2>Newsletter da Reforma</h2>
+        <p>Rascunho da newsletter semanal, montado a partir das normas e datas desta Central. Revise, copie e cole no Outlook para enviar aos clientes.</p>
+      </div>
+    </div>
+    <div class="nl-grid">
+      <aside class="card nl-side">
+        <h3>Edições</h3>
+        <div class="nl-ed" id="nl-ed"></div>
+        <dl class="nl-meta" id="nl-meta"></dl>
+        <div class="nl-acts">
+          <button class="btn prim" id="nl-copiar">Copiar e-mail para o Outlook</button>
+          <button class="btn" id="nl-assunto">Copiar assunto</button>
+          <button class="btn" id="nl-baixar">Baixar arquivo .html</button>
+        </div>
+        <div class="nl-check"><b>Antes de enviar</b><ol>
+          <li>Ler o texto e ajustar o que for preciso.</li>
+          <li>Abrir os links das normas.</li>
+          <li>No Outlook: colar no corpo (Ctrl+V), colar o assunto e pôr os clientes em <b>Cco</b>.</li>
+          <li>A lista de destinatários fica só no computador da equipe, nunca neste site.</li>
+        </ol></div>
+      </aside>
+      <div class="card nl-prev">
+        <div class="nl-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="assunto" id="nl-bar-assunto"></span>
+          <div class="filtro-crono">
+            <button class="btn-chip on" data-v="pc">Computador</button>
+            <button class="btn-chip" data-v="cel">Celular</button>
+          </div>
+        </div>
+        <div class="nl-stage" id="nl-stage">
+          <div class="nl-ribbon">RASCUNHO</div>
+          <iframe id="nl-frame" title="Prévia da newsletter" scrolling="no"></iframe>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -681,6 +758,119 @@ function renderHist(){
 }
 $("#hist-busca").addEventListener("input",renderHist);
 carregar();
+
+/* ================= NEWSLETTER ================= */
+(function(){
+  const SITE = "https://reformatributarianarealebooks.github.io/central-reforma/";
+  const LOGO = SITE + "assets/logo-ventura.png";
+  const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const iso = d => d.toISOString().slice(0,10);
+  const segunda = d => { const x=new Date(d); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+  const eds = (D.newsletter||[]).slice().sort((a,b)=>b.ini.localeCompare(a.ini));
+  /* semana atual sem edição escrita: rascunho automático com o que saiu */
+  const ini = segunda(HOJE), fim = new Date(ini); fim.setDate(fim.getDate()+6);
+  if (!eds.some(e => e.ini<=iso(HOJE) && e.fim>=iso(HOJE)) && !eds.some(e=>e.envio===iso(HOJE))) {
+    const ult = eds[0] ? eds[0].fim : "0000";
+    const desde = ult > iso(ini) ? ult : iso(ini);
+    const novas = D.legislacao.filter(x => x.data > (eds[0]?eds[0].fim:"") && x.data>=iso(new Date(ini-0-7*864e5)) && x.data<=iso(fim)).sort((a,b)=>b.data.localeCompare(a.data));
+    eds.unshift({ numero:(eds[0]?eds[0].numero+1:1), auto:true, ini: eds[0] ? iso(new Date(parse(eds[0].fim)-0+864e5)) : iso(ini), fim: iso(fim), envio: iso(new Date(fim-0-2*864e5)), status:"Automático",
+      assunto: novas.length ? `Reforma Tributária: ${novas.length} ${novas.length>1?"novidades":"novidade"} da semana` : "Reforma Tributária: resumo da semana",
+      preheader: "Resumo semanal das normas e prazos da Reforma Tributária.",
+      abertura: novas.length ? "Rascunho automático com as normas registradas na Central desde a última edição. Revise os textos antes de enviar." : "Ainda não há norma nova registrada desde a última edição. Este rascunho traz as próximas datas; ele se completa sozinho conforme a Central for atualizada.",
+      destaques: novas.slice(0,6).map(x=>({tag:x.tipo, cor: /Ato/.test(x.tipo)?"#242442":"#e3232e", ids:[x.id], titulo:x.nome, texto:x.ementa, acao:"", fonte:x.nome, link:x.link})),
+      checklist: [] });
+  }
+  let atual = 0, modo = "pc";
+
+  function emailHTML(e){
+    const E = esc;
+    const usados = new Set((e.destaques||[]).flatMap(d=>d.ids||[]));
+    const outras = D.legislacao.filter(x => x.data>=e.ini && x.data<=e.fim && !usados.has(x.id)).sort((a,b)=>a.data.localeCompare(b.data));
+    const prox = D.cronograma.filter(c => c.data>=e.envio).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,6);
+    const per = `${fmt(e.ini)} a ${fmt(e.fim)}`;
+    const F = "font-family:Arial,Helvetica,sans-serif;";
+    const h2 = t => `<tr><td style="padding:26px 32px 8px;${F}"><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c81f2b;font-weight:bold">${t}</div></td></tr>`;
+    const dest = (d,i) => {
+      const prim = i===0;
+      return `<tr><td style="padding:${prim?"6px 32px 4px":"10px 32px 4px"}">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;${prim?"background:#fff6f6;":"background:#ffffff;"}border:1px solid ${prim?"#f6c9cc":"#e6e6ee"};border-left:5px solid ${d.cor||"#242442"};border-radius:10px">
+        <tr><td style="padding:${prim?"20px 22px":"16px 20px"};${F}">
+          <span style="display:inline-block;background:${d.cor||"#242442"};color:#fff;font-size:10.5px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px">${E(d.tag)}</span>
+          <div style="font-size:${prim?"21px":"17px"};line-height:1.3;font-weight:bold;color:#1c1c2e;margin:10px 0 8px">${E(d.titulo)}</div>
+          <div style="font-size:14.5px;line-height:1.6;color:#3a3a52">${E(d.texto)}</div>
+          ${d.acao?`<div style="margin-top:12px;background:#f4f5fa;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:#242442"><b style="color:#c81f2b">O que fazer:</b> ${E(d.acao)}</div>`:""}
+          <div style="margin-top:12px;font-size:12px;color:#7a7a92">Fonte: ${E(d.fonte)}${d.link?` · <a href="${E(d.link)}" style="color:#c81f2b;font-weight:bold;text-decoration:none">Ler a norma &rarr;</a>`:""}</div>
+        </td></tr></table></td></tr>`;
+    };
+    const idx = (e.destaques||[]).map((d,i)=>`<tr><td style="padding:5px 0;${F}font-size:14px;color:#1c1c2e;vertical-align:top;width:26px"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:${d.cor||"#242442"};color:#fff;font-size:11px;font-weight:bold">${i+1}</span></td><td style="padding:5px 0 5px 6px;${F}font-size:14px;line-height:1.45;color:#1c1c2e">${E(d.titulo)}</td></tr>`).join("");
+    const datas = prox.map(c=>{ const d=parse(c.data); return `<tr>
+      <td style="padding:8px 0;vertical-align:top;width:64px"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="background:${c.destaque?"#e3232e":"#242442"};color:#fff;text-align:center;border-radius:8px;width:54px;padding:6px 0;${F}"><div style="font-size:20px;font-weight:bold;line-height:1">${d.getDate()}</div><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px">${MES[d.getMonth()]}/${String(d.getFullYear()).slice(2)}</div></td></tr></table></td>
+      <td style="padding:8px 0 8px 10px;vertical-align:top;${F}"><div style="font-size:14.5px;font-weight:bold;color:#1c1c2e">${E(c.titulo)}</div><div style="font-size:13px;line-height:1.5;color:#55556e;margin-top:2px">${E(c.texto)}</div></td></tr>`; }).join("");
+    const check = (e.checklist||[]).map(t=>`<tr><td style="padding:5px 0;vertical-align:top;width:24px;${F}font-size:15px;color:#1f9e74;font-weight:bold">&#10003;</td><td style="padding:5px 0;${F}font-size:14px;line-height:1.5;color:#1c1c2e">${E(t)}</td></tr>`).join("");
+    const outrasH = outras.map(x=>`<tr><td style="padding:7px 0;border-bottom:1px solid #eeeef4;${F}"><a href="${E(x.link)}" style="font-size:13.5px;font-weight:bold;color:#242442;text-decoration:none">${E(x.nome)}</a> <span style="font-size:12px;color:#8a8aa2">· ${fmt(x.data)}</span><div style="font-size:12.5px;line-height:1.5;color:#55556e;margin-top:2px">${E(x.ementa.length>200?x.ementa.slice(0,197).replace(/\s\S*$/,"")+"…":x.ementa)}</div></td></tr>`).join("");
+    return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(e.assunto)}</title></head>
+<body style="margin:0;padding:0;background:#eef0f5">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${E(e.preheader||"")}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#eef0f5"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:640px;background:#ffffff;border-radius:10px;overflow:hidden">
+  <tr><td style="background:#242442;padding:22px 32px">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
+      <td style="vertical-align:middle"><img src="${LOGO}" alt="Ventura Advogados" height="30" style="display:block;height:30px;border:0"></td>
+      <td align="right" style="vertical-align:middle;${F}color:#c9c9de;font-size:11.5px;letter-spacing:1px;text-transform:uppercase">Edição nº ${e.numero}<br><span style="color:#ffffff;font-weight:bold;letter-spacing:0;text-transform:none;font-size:13px">${fmt(e.envio)}</span></td>
+    </tr></table></td></tr>
+  <tr><td style="background:#e3232e;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr>
+  <tr><td style="background:#1a1a33;padding:28px 32px 26px;${F}">
+    <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#ff8a91;font-weight:bold">Radar da Reforma Tributária · Newsletter semanal</div>
+    <div style="font-size:26px;line-height:1.25;color:#ffffff;font-weight:bold;margin:10px 0 10px">${E(e.assunto)}</div>
+    <div style="font-size:13px;color:#c9c9de">Período: ${per}</div>
+  </td></tr>
+  <tr><td style="padding:24px 32px 6px;${F}font-size:15px;line-height:1.65;color:#2b2b40">${E(e.abertura)}</td></tr>
+  ${idx?`<tr><td style="padding:12px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f7f7fb;border-radius:10px"><tr><td style="padding:14px 18px"><div style="${F}font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7a7a92;font-weight:bold;margin-bottom:6px">Nesta edição</div><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${idx}</table></td></tr></table></td></tr>`:""}
+  ${(e.destaques||[]).length?h2("Destaques")+(e.destaques||[]).map(dest).join(""):""}
+  ${check?h2("O que fazer agora")+`<tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d5efe4;background:#f3fbf7;border-radius:10px"><tr><td style="padding:12px 18px"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${check}</table></td></tr></table></td></tr>`:""}
+  ${datas?h2("Próximas datas")+`<tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${datas}</table></td></tr>`:""}
+  ${outrasH?h2("Outras normas do período")+`<tr><td style="padding:0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${outrasH}</table></td></tr>`:""}
+  <tr><td align="center" style="padding:30px 32px 10px;${F}">
+    <div style="font-size:15px;color:#1c1c2e;font-weight:bold;margin-bottom:12px">Ficou com dúvida sobre o impacto na sua empresa?</div>
+    <a href="https://venturalaw.com.br" style="display:inline-block;background:#e3232e;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:12px 26px;border-radius:8px">Fale com a equipe Tributária</a>
+  </td></tr>
+  <tr><td style="padding:26px 0 0"></td></tr>
+  <tr><td style="background:#242442;padding:22px 32px;${F}">
+    <img src="${LOGO}" alt="Ventura Advogados" height="24" style="display:block;height:24px;border:0;margin-bottom:12px">
+    <div style="font-size:12px;line-height:1.6;color:#c9c9de">Ventura Advogados · Rio de Janeiro · São Paulo · Lisboa<br><a href="https://venturalaw.com.br" style="color:#ffffff">venturalaw.com.br</a></div>
+    <div style="font-size:11px;line-height:1.55;color:#9a9ab4;margin-top:12px">Este informativo tem caráter geral e não constitui parecer jurídico. A aplicação ao caso concreto depende de análise específica. Você recebe esta newsletter por ser cliente do Ventura Advogados.</div>
+  </td></tr>
+</table></td></tr></table></body></html>`;
+  }
+
+  function lista(){
+    $("#nl-ed").innerHTML = eds.map((e,i)=>`<button class="${i===atual?"on":""}" data-i="${i}"><b>Edição nº ${e.numero}<span class="nl-st ${e.auto?"auto":""}">${esc(e.status||"Rascunho")}</span></b><span>${fmt(e.ini)} a ${fmt(e.fim)} · envio ${fmt(e.envio)}</span></button>`).join("");
+    document.querySelectorAll("#nl-ed button").forEach(b=>b.onclick=()=>{ atual=+b.dataset.i; lista(); mostra(); });
+  }
+  function ajusta(){ const f=$("#nl-frame"); try{ f.style.height = (f.contentDocument.documentElement.scrollHeight+4)+"px"; }catch(_){} }
+  function mostra(){
+    const e = eds[atual];
+    const usados = new Set((e.destaques||[]).flatMap(d=>d.ids||[]));
+    const nOut = D.legislacao.filter(x=>x.data>=e.ini && x.data<=e.fim && !usados.has(x.id)).length;
+    $("#nl-meta").innerHTML = `<dt>Assunto</dt><dd>${esc(e.assunto)}</dd><dt>Período coberto</dt><dd>${fmt(e.ini)} a ${fmt(e.fim)}</dd><dt>Envio previsto</dt><dd>${fmtLongo(e.envio)}</dd><dt>Conteúdo</dt><dd>${(e.destaques||[]).length} destaques · ${nOut} outras normas · ${(e.checklist||[]).length} itens de ação</dd>`;
+    $("#nl-bar-assunto").innerHTML = `<b>Assunto:</b> ${esc(e.assunto)}`;
+    const f = $("#nl-frame"); f.onload = ()=>{ ajusta(); setTimeout(ajusta,400); }; f.srcdoc = emailHTML(e);
+  }
+  document.querySelectorAll(".nl-bar .btn-chip").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".nl-bar .btn-chip").forEach(x=>x.classList.toggle("on",x===b));
+    $("#nl-stage").classList.toggle("cel", b.dataset.v==="cel"); setTimeout(ajusta,300);
+  });
+  window.addEventListener("resize", ()=>setTimeout(ajusta,100));
+  $("#nl-copiar").onclick = async ()=>{
+    const e = eds[atual], h = emailHTML(e), corpo = h.slice(h.indexOf("<body"), h.lastIndexOf("</body>")+7);
+    const txt = $("#nl-frame").contentDocument.body.innerText;
+    try { await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([corpo],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]); toast("Newsletter copiada. No Outlook, clique no corpo do e-mail e cole (Ctrl+V)."); }
+    catch(_) { const d=$("#nl-frame").contentDocument, r=d.createRange(); r.selectNodeContents(d.body); const s=d.getSelection(); s.removeAllRanges(); s.addRange(r); d.execCommand("copy"); s.removeAllRanges(); toast("Newsletter copiada. Cole no corpo do e-mail (Ctrl+V)."); }
+  };
+  $("#nl-assunto").onclick = async ()=>{ await navigator.clipboard.writeText(eds[atual].assunto); toast("Assunto copiado."); };
+  $("#nl-baixar").onclick = ()=>{ const e=eds[atual]; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([emailHTML(e)],{type:"text/html"})); a.download=`newsletter-reforma-${String(e.numero).padStart(2,"0")}-${e.envio}.html`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+  if (eds.length){ lista(); mostra(); }
+})();
 </script>
 </body>
 </html>
