@@ -33,7 +33,7 @@ Seção "Newsletter" do site: rascunho visual montado a partir de `newsletter` e
 5. Envio: só com o "ok" da equipe na semana. No site, "Copiar e-mail para o Outlook" + "Copiar assunto"; clientes em Cco.
 
 ## Pendências a acompanhar
-- Ajuste do Ato Conjunto 15/2026 (datas de recolhimento) e do Ato Conjunto 5/2026 (Programa de Conformidade até 28/2/2027) ao início em 1º/3/2027: o comunicado RFB/CGIBS de 23/12/2026 promete os ajustes. Quando saírem, corrigir os itens do cronograma de 2026-12-31 e 2027-04-30, o alerta de recolhimento e o prefixo "ATENÇÃO" do Ato 15 em carregarBase (index.html).
+- Ajuste do Ato Conjunto 15/2026 (datas de recolhimento) ao início em 1º/3/2027: o comunicado RFB/CGIBS de 23/12/2026 promete o ajuste. Quando sair, corrigir o item do cronograma de 2027-04-30, o alerta de recolhimento e o prefixo "ATENÇÃO" do Ato 15 em carregarBase (index.html). (O Ato 5 já foi ajustado pelo Ato Conjunto 28/2026.)
 - Referendo do Plenário do STF sobre o acordo (ADIs 8.053 e 8.071; Min. Dino pediu destaque). Se o Plenário mudar a decisão, revisar cronograma, alertas e mapa.
 - Instrução normativa da Receita sobre o aproveitamento, na CBS, dos créditos de PIS/Cofins de jan.-fev./2027.
 
@@ -44,3 +44,4 @@ Seção "Newsletter" do site: rascunho visual montado a partir de `newsletter` e
 - 2026-12-17 · Sem novidades (conferidas as listas de Atos Conjuntos, Atos Técnicos e Resoluções do CGIBS; Res. CGIBS 24/2026 é administrativa e não entrou; PL 6.155/2026 segue em tramitação).
 - 2026-12-29 · Adiamento da Reforma para 1º/3/2027 (acordo homologado no STF, ADIs 8.053 e 8.071, e comunicado RFB/CGIBS de 23/12); EC 143/2026 (IPI nos produtos do IS); Lei 15.588/2026 (ex-PL 6.155, alíquotas do IS); LC 242/2026 (transporte aéreo e resíduos sólidos); ADI RFB 9 e 10/2026; Atos Conjuntos 16 a 27 (o 27 adia NFS-e de locação, condomínio, bens imateriais e o Simples Nacional para 1º/3/2027) e Atos Técnicos 16 e 17. Cronograma, alertas e mapa revistos; base de texto integral com 1.241 dispositivos.
 - 2026-12-29 · Criada a seção Newsletter (rascunho visual para clientes, cópia para o Outlook, prévia em computador/celular); edição nº 1 (14 a 28/12/2026) sobre o adiamento e as normas do período. Lista de clientes guardada fora do repositório.
+- 2026-12-30 · Atos Conjuntos 28/2026 (Programa de Conformidade estendido a 1º/1–28/2/2027; retificação de inconsistências até 28/2/2027; Ato 5 marcado como "Alterada") e 29/2026 (alíquotas de 2027: CBS 10,4%, IBS 0,05% + 0,05%, regimes financeiro, imobiliário e FGTS, redutor de 39,7%). Cronograma, alertas e mapa ajustados; base de texto integral com 1.252 dispositivos. Plenário do STF ainda não julgou o acordo.

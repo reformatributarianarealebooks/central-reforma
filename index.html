@@ -421,7 +421,7 @@ footer img{height:26px}
       <div class="card box">
         <h3 style="font-size:17px;margin-bottom:14px">Como a resposta é feita</h3>
         <ol class="passos">
-          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026, da LC 242/2026, do capítulo do Imposto Seletivo da Lei 15.588/2026, da Constituição/ADCT da Reforma, dos <b>Atos Conjuntos RFB/CGIBS</b> e do comunicado RFB/CGIBS sobre o adiamento: <span id="base-qtd">1.241</span> dispositivos.</li>
+          <li>O site busca a pergunta no <b>texto integral e atualizado</b> da LC 214/2025 (com Anexos e alterações da LC 227), da LC 227/2026, da LC 242/2026, do capítulo do Imposto Seletivo da Lei 15.588/2026, da Constituição/ADCT da Reforma, dos <b>Atos Conjuntos RFB/CGIBS</b> e do comunicado RFB/CGIBS sobre o adiamento: <span id="base-qtd">1.252</span> dispositivos.</li>
           <li>Os artigos encontrados vão para a IA (<b>Gemini, camada gratuita</b>), que redige a resposta citando <b>só esses dispositivos</b>, sem inventar número de artigo.</li>
           <li>A resposta fica salva no histórico da equipe, com os artigos usados.</li>
         </ol>
@@ -630,10 +630,11 @@ const SIN = [
   [/come[cç]|inici|adia|adiad|vigor|vigenc|vale a partir|cobranc/, "inicio definitivo improrrogavel incidencia cobranca marco 2027 acordo adiamento"],
   [/\bipi\b|industrializad/, "imposto produtos industrializados inciso iv caput art 153 aliquotas reduzidas zero"],
   [/destac/, "destaque cbs ibs documentos fiscais teste aliquotas reais"],
+  [/aliquot[\s\S]*2027|2027[\s\S]*aliquot/, "ano calendario 2027 fatos geradores cobrado aliquota estadual municipal agregada individualizadas"],
   [/reducao de 60|60%/, "reducao sessenta por cento"], [/reducao de 30|30%/, "reducao trinta por cento"]
 ];
 let BASE=null, DF=null, AVG=0;
-const ALTERACOES=[["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 7/2026|1"],["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["Ato Conjunto RFB/CGIBS 7/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["ADCT|126","ADCT|126-A"]];
+const ALTERACOES=[["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 7/2026|1"],["Ato Conjunto RFB/CGIBS 4/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["Ato Conjunto RFB/CGIBS 7/2026|1","Ato Conjunto RFB/CGIBS 27/2026|1"],["ADCT|126","ADCT|126-A"],["Ato Conjunto RFB/CGIBS 5/2026|2","Ato Conjunto RFB/CGIBS 28/2026|2"]];
 async function carregarBase(){
   if (BASE) return;
   const r = await fetch("base/legislacao.json"); BASE = await r.json();
@@ -641,6 +642,9 @@ async function carregarBase(){
   BASE.forEach(d=>{
     if(d.lei==="Ato Conjunto RFB/CGIBS 4/2026") d.sec="ATENÇÃO: várias datas foram alteradas pelos Atos Conjuntos RFB/CGIBS 7/2026 e 27/2026 · "+d.sec;
     if(d.lei==="Ato Conjunto RFB/CGIBS 7/2026") d.sec="ATENÇÃO: datas de locação, condomínio, bens imateriais e Simples Nacional alteradas pelo Ato Conjunto RFB/CGIBS 27/2026 · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 28/2026") d.sec="Programa Nacional de Conformidade Tributária: prorrogação até 28/2/2027 e prazo para retificar inconsistências · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 29/2026") d.sec="Alíquotas da CBS e do IBS em 2027 (alíquota cobrada) · "+d.sec;
+    if(d.lei==="Ato Conjunto RFB/CGIBS 5/2026") d.sec="ATENÇÃO: programa estendido a 1º/1–28/2/2027 e prazo de retificação passado para 28/2/2027 pelo Ato Conjunto RFB/CGIBS 28/2026 · "+d.sec;
     if(d.lei==="Ato Conjunto RFB/CGIBS 15/2026") d.sec="ATENÇÃO: datas pensadas para início em jan./2027; a Reforma foi adiada para 1º/3/2027 (acordo no STF) e o ato será ajustado · "+d.sec;
     const ts = toks(d.sec+" "+d.sec+" "+d.sec+" "+d.txt.slice(0,8000)); d._n=nrm(d.sec+" "+d.txt).replace(/[^a-z0-9]+/g," "); d._len=ts.length; tot+=ts.length;
     const tf=new Map(); ts.forEach(t=>tf.set(t,(tf.get(t)||0)+1)); d._tf=tf;
